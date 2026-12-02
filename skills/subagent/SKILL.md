@@ -1,6 +1,6 @@
 ---
 name: subagent
-description: Hand work to another agent or model - native subagents, or the claude, grok, codex, opencode, and pi CLIs. Use when the user says "use a subagent", "use subagents", "brug subagents", or names a model - "ask grok", "have codex review this", "get opus to check", "ask pi", "spørg grok", "få codex til at tjekke". Not for the default set of reviewers; use validate.
+description: Hand work to another agent or model - native subagents, or the claude, grok, codex, opencode, and pi CLIs. Use when the user says "use a subagent", "use subagents", "brug subagents", or names a model - "ask grok", "have codex review this", "get opus to check", "ask pi", "spørg grok", "få codex til at tjekke". Also when a flagship session hands an approved implementation to one smaller capable, trusted agent - "hand this to a smaller model", "have a smaller model implement", "giv det til en mindre model", "lad en mindre model implementere". Not for the default set of reviewers; use validate. Not when this session is already the smaller model.
 ---
 
 # Subagent
@@ -36,6 +36,9 @@ Match the model and reasoning to the task, following the shared rules.
 When the route offers no model choice or discovery, use its default unless
 the user names a model. Run only the models the user named when they specify
 a set. Use only reasoning settings supported by the selected model and tool.
+A flagship handing off an approved implementation picks one smaller model
+from that provider's list. The parent does not edit alongside it. A session
+already on the smaller model does not hand off.
 For reviews, follow [validate](../validate/SKILL.md), keeping the requested
 model set. Native reviewers receive its [prompt](../validate/prompt.txt).
 

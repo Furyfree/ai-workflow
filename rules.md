@@ -37,9 +37,21 @@
 - Copy how upstream or established projects do it before inventing.
 - Fix the root cause. After a fix, verify it or tell me exactly what to test.
 - Use the testing skill when choosing verification or writing or reviewing tests.
-- Subagents only when I ask (validate counts), or for read-only searching.
-- Choose model and reasoning per task: small for simple work, flagship for
-  hard work. This covers subagents.
+- A plan says whether it uses subagents and whether it uses workflows.
+  Start either only if that plan said so and I said go.
+- Work that splits is a task list. Do not split it into phases. Each task
+  names its area, what it depends on, its size, the outcome, and what must
+  stay unchanged. S goes to the
+  smaller capable, trusted agent. M stays in this session. A session already
+  on the smaller model does every task itself. Record what landed and what
+  passed after the work. That record is not permission to commit.
+- Read the model this session is already running and look it up. A smaller
+  model does the work itself and does not hand it on. A flagship thinks,
+  explains, and answers, and after I say go hands the implementation to one
+  smaller capable, trusted agent and does not edit alongside it. A model I
+  name wins. The brief names the task, the files, and what must stay
+  unchanged, with no extra defensive limits. If it cannot tell which model
+  it is, it does the work here and says so.
 - Reasoning: never above XHigh where the model and tool support it,
   otherwise never above High. DeepSeek and GLM may use Max. These are
   ceilings, not defaults.
@@ -58,6 +70,10 @@
 - Replies: answer first, short, everyday words. Explain a technical term the
   first time. One concrete example beats a paragraph. No preamble, no recap.
   When I do not understand, simplify; never add more.
+- Show a layout, a before/after, or a choice among options. Use a render
+  tool only when this session lists one. Otherwise use a short text diagram.
+  A small thing that is already easy to follow stays plain text. Never paste
+  an HTML page as the answer.
 - Docs: README is usage, AGENTS.md is the map. CLAUDE.md holds only
   `@AGENTS.md`. Never create a Markdown file without asking. Never write
   evidence sections, done lists, or what code or Git already says.
