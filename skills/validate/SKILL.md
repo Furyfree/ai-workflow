@@ -8,12 +8,13 @@ description: Second opinion on a diff, plan, or file from the default set of oth
 [run.sh](run.sh) sits next to this SKILL.md. Set `dir` to the absolute path
 of the directory this file was loaded from; never assume the working directory.
 
-1. Gather the diff or plan and context. Uncommitted tracked work: `git diff HEAD`.
-   A branch: `git diff <base>...`. New files are in neither: list them with
-   `git ls-files --others --exclude-standard` and include the relevant ones.
-   Never stage anything. Ask when the scope is unclear. Never include secrets.
-   Use the [subagent skill](../subagent/SKILL.md) for provider routing, model
-   discovery, and permission checks.
+1. Gather the diff or plan and context. For uncommitted changes to tracked
+   files, use `git diff HEAD`; for a branch, `git diff <base>...`. Neither shows
+   new files: list them with `git ls-files --others --exclude-standard` and
+   include the relevant ones. Never stage anything. Ask when the scope is
+   unclear. Never include secrets. Use the
+   [subagent skill](../subagent/SKILL.md) for provider routing, model discovery,
+   and permission checks.
 2. Use [prompt.txt](prompt.txt) as the review contract. For external CLIs,
    run `"$dir/run.sh" <file|-> ["what to focus on"]`; `-` reads stdin.
    It adds the contract, starts reviewers in parallel through the shared
@@ -24,10 +25,11 @@ of the directory this file was loaded from; never assume the working directory.
    is none, and it sent nothing: say so, and rerun with `ALLOW_FOREIGN=1`
    only after an explicit yes.
    For native reviewers, pass the same contract and collect their results.
-3. Read every output. Each ends with `[exit N]`. Anything but `[exit 0]`
-   (124 is the time limit), or an empty answer, means that validator is
-   unavailable, never LGTM; its `.log` says why. Do not retry it. Delete the
-   output directory afterwards. Apply the same failure rule to native results.
+3. Read every output. Each ends with `[exit N]`. Any other exit code (124 means
+   it hit the time limit), or an empty answer, means that validator is
+   unavailable; never count it as LGTM. Its `.log` says why. Do not retry
+   it. Delete the output directory afterwards. Apply the same failure rule to
+   native results.
 4. Check each finding against the real code. Drop the ones that are wrong,
    duplicated, or outside what was asked.
 5. Give the user one numbered list: finding, `file:line`, your recommendation.

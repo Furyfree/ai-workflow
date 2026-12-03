@@ -13,21 +13,21 @@ description: >
 # Browser
 
 agent-browser drives Brave Origin from the command line. My Nix config starts
-Brave as a normal browser would look, with the agents' own profile, never
+Brave so it looks like a normal browser, with the agents' own profile, never
 mine. The profile keeps cookies, so a bot check or sign-in passed once stays
 passed. `agent-browser skills get core` is the reference for commands; these
 rules take precedence over it.
 
 Pick the first step that works:
 
-1. Skim a page or pull one fact: the harness's fetch tool. It returns a
+1. To skim a page or pull one fact: use the harness's fetch tool. It returns a
    model's summary, and Codex's search reads a saved copy that may be old.
-2. Exact text, such as docs, settings, code, numbers, or prices, or the fetch
-   tool fails: Pi's `web_read` when available, otherwise
+2. For exact text, such as docs, settings, code, numbers, or prices, or when
+   the fetch tool fails: use Pi's `web_read` when available, otherwise
    `agent-browser open <url>`, `agent-browser wait --load load`, then
    `agent-browser read`; without the wait, a long page can come back cut
-   short. Output stops at 50,000 characters: `read --filter <heading>` narrows
-   it to a section. GitHub goes through `gh`. On a bot check page, run
+   short. Output stops at 50,000 characters; use `read --filter <heading>` to
+   read just one section. GitHub goes through `gh`. On a bot check page, run
    `agent-browser wait 5000` and read again.
 3. The text looks wrong, cut off, or is only a cookie banner, or the task
    needs clicks or forms: act as a person would. `agent-browser snapshot -i`
@@ -37,11 +37,13 @@ Pick the first step that works:
    with a window in the hidden desktop, on the same profile, when the session
    has the `agent-workspace-linux` tools. Otherwise tell me the site blocked
    it.
-   - `agent-browser close` first: one Brave at a time can use the profile.
-   - Start the workspace with `open_viewer: false` unless one is running,
-     and take `DISPLAY` and `XAUTHORITY` from `workspace_env`.
+   - Run `agent-browser close` first: only one Brave at a time can use the
+     profile.
+   - Start the workspace with `open_viewer: false` unless a workspace is
+     already running, and take `DISPLAY` and `XAUTHORITY` from
+     `workspace_env`.
    - `DISPLAY=<display> XAUTHORITY=<file> agent-browser --headed open <url>`.
-     Later commands need neither.
+     Later commands do not need these two variables.
    - For a CAPTCHA or a sign-in, open the viewer with `workspace_open_viewer`,
      ask me to do it, and wait.
    - When done, `agent-browser close`, and stop the workspace if you started

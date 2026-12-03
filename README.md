@@ -9,12 +9,12 @@ just install --force      # replace conflicts; back up real files and folders
 just install --uninstall  # remove only links and MCP servers from here
 ```
 
-The installer links `rules.md` as each agent's global instructions and skills
-into `~/.agents/skills` or `~/.claude/skills` for Claude. It also registers the
-computer-use tools with Claude once Nix has installed them; Grok reads them from
-Claude. Restart agent sessions
-after changing instructions; rerun the installer after adding or removing skills
-or extensions. Without Nix, use Python 3 and `./install.py` with the same flags.
+The installer links `rules.md` as each agent's global instructions, and links
+skills into `~/.agents/skills`, or `~/.claude/skills` for Claude. It also
+registers the computer-use tools with Claude once Nix has installed them; Grok
+reads them from Claude. Restart agent sessions after changing instructions;
+rerun the installer after adding or removing skills or extensions. Without Nix,
+use Python 3 and `./install.py` with the same flags.
 
 ## Requirements
 

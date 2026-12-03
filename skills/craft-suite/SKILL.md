@@ -29,12 +29,12 @@ What does not work yet, and the fallback: [gaps.md](gaps.md).
    (`shape.newPath`, `layer.addShapeItem`); without LightCraft, use PhotoCraft
    after checking it opens the RAW files (its RAW support is partial), or
    ffmpeg for JPEG frames.
-2. The apps are alpha and release every few days; the maps here were checked
-   on 25 October 2026. Treat every command name in them as a starting point:
+2. The apps are alpha and release every few days; the maps here were checked on
+   25 October 2026. Treat every command name in them as a starting point:
    confirm it and its parameters with `<app>-cli commands --json` (SoundCraft:
    plain `commands`; `--json` prints nothing). FilmCraft and SoundCraft also
-   have `describe <id>`, EffectCraft `command.describe`.
-   Say when a name has changed.
+   have `describe <id>`, and EffectCraft has `command.describe`. Say when a
+   name has changed.
 3. Test a gap before routing around it; each row in gaps.md says how.
 4. Work inside the project folder. Never write into camera originals.
 

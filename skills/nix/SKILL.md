@@ -24,21 +24,21 @@ Never state versions or option names from memory.
 - Version on a branch:
   `nix eval --refresh --raw github:NixOS/nixpkgs/<branch>#<pkg>.version`.
   For the pin, use the rev in `flake.lock` instead of the branch.
-- Merged but not in the channel: find the nixpkgs PR with `gh`. Channels trail
-  master by days.
+- Merged in nixpkgs but not yet in the channel: find the nixpkgs PR with `gh`.
+  Channels are usually a few days behind master.
 - Options: search.nixos.org, Home Manager's option search, or the pinned
   source.
 
 ## Dev shells
 
-- One `nixpkgs` input on `nixos-unstable` and `legacyPackages`; no
+- Use one `nixpkgs` input on `nixos-unstable`, with `legacyPackages`; no
   flake-utils or flake-parts.
-- `mkShellNoCC`; `mkShell` only when something compiles C.
+- Use `mkShellNoCC`; use `mkShell` only when something compiles C.
 - List the systems the repo runs on through `lib.genAttrs`.
 - Tools in `packages`, plain variables in `env`. `shellHook` only for values
   that need the shell, such as `$HOME`.
 - Python: uv, with `UV_PYTHON` from Nix and `UV_PYTHON_DOWNLOADS = "never"`.
-  The language's own tool owns project dependencies and their lock file.
+  The language's own tool manages project dependencies and their lock file.
 - Run checks as `nix develop --command just <recipe>`.
 
 ## Packages
@@ -53,11 +53,11 @@ Take the first that works:
    release, pinned by `hash`, with a comment saying how to update it.
 6. A new flake input, only for a project maintained as a flake.
 
-- Ahead of the channel: an overlay guarded by
+- Newer than the channel: use an overlay guarded by
   `lib.versionOlder prev.<pkg>.version "<version>"`, with a comment linking
-  the nixpkgs PR, so it switches itself off.
-- New hash: set `hash = lib.fakeHash;`, build, and copy the hash from the
-  error. When `src` changes, update `cargoHash`, `vendorHash` or
+  the nixpkgs PR, so it switches itself off once the channel catches up.
+- For a new hash: set `hash = lib.fakeHash;`, build, and copy the hash from
+  the error. When `src` changes, update `cargoHash`, `vendorHash` or
   `npmDepsHash` too.
 - Flakes ignore files Git does not track: `git add` new files first.
 
@@ -68,9 +68,9 @@ Take the first that works:
 - With `useGlobalPkgs = true`, overlays and unfree settings go in the
   system's `nixpkgs.*`; Home Manager's are ignored.
 - Use an upstream option before your own module or a raw file.
-- `mkDefault` and `mkForce` only to settle a real conflict.
-- Settings that an app or I edit live: `mkOutOfStoreSymlink` with an absolute
-  path into the checkout, never a `./path` literal.
+- Use `mkDefault` and `mkForce` only to settle a real conflict.
+- For settings that an app or I change in place: use `mkOutOfStoreSymlink`
+  with an absolute path into the checkout, never a `./path` literal.
 - Never raise `stateVersion` as part of an upgrade.
 - On nixos-unstable, removed options fail evaluation. When a build breaks
   after an update, read the release notes.
@@ -82,5 +82,5 @@ Build; never activate unless asked.
 - NixOS: `nix build .#nixosConfigurations.<host>.config.system.build.toplevel`
 - Mac: `nix build .#darwinConfigurations.<host>.system`; `nix flake check`
   skips it.
-- Then the repo's gate, such as `just check`. A build does not prove boot,
-  login, sleep or rollback; say what needs a machine check.
+- Then run the repo's checks, such as `just check`. A build does not prove
+  boot, login, sleep or rollback; say what needs a machine check.

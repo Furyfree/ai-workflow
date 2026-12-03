@@ -1,9 +1,9 @@
 # Cuts, transitions, time and speed
 
 Flags: timeless (basic film grammar), contextual (fine when motivated, looks
-like a template by default), overused (saturated now), dated (signals an era).
-The App column names where to start; commands and known gaps are in the
-craft-suite skill.
+like a template by default), overused (everyone uses it now), dated (signals
+an era). The App column names where to start; commands and known gaps are in
+the craft-suite skill.
 
 ## Cuts and transitions
 

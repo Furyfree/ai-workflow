@@ -12,7 +12,8 @@ description: Work on Linux machines - services, boot, networking, desktop, disks
 - Otherwise use the distro's tools: its package manager, drop-in files in
   `/etc/<tool>.d/`, and `systemctl edit <unit>` instead of editing vendor
   files under `/usr`.
-- Over SSH, look first. Change a remote machine through its config tool.
+- Over SSH, look before you change anything. Change a remote machine through
+  its config tool.
 - Before a risky change, take a snapshot if the system has them (snapper,
   btrfs, a VM snapshot).
 
@@ -30,7 +31,7 @@ description: Work on Linux machines - services, boot, networking, desktop, disks
 
 ## Services and startup
 
-- systemd services and timers, not cron or shell autostart scripts.
+- Use systemd services and timers, not cron or shell autostart scripts.
 - Desktop parts run as user services tied to `graphical-session.target`.
 - Under a session manager such as UWSM, start apps through it
   (`uwsm app -- <command>`) so they join the session.
@@ -55,6 +56,7 @@ warn me and wait for my answer before using it.
 ## Files
 
 - XDG folders: settings in `~/.config`, state in `~/.local/state`, caches in
-  `~/.cache`, data in `~/.local/share`. Nothing loose in home.
+  `~/.cache`, data in `~/.local/share`. Put nothing loose in the home
+  folder.
 - Each app keeps its settings in its own format. Runtime state, caches and
   secrets stay out of Git.

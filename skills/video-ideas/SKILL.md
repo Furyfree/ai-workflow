@@ -15,8 +15,8 @@ approves the plan.
 2. **Recipe.** Find the video type in [recipes.md](recipes.md). For Reels,
    TikTok and Shorts also read [short-form.md](short-form.md).
 3. **Three concepts.** Write three one-paragraph concepts that differ in
-   structure, opening hook, music and ending. Drop the most obvious one and
-   recommend one.
+   structure, opening hook, music and ending. Leave out the most obvious idea,
+   and recommend one of the three.
 4. **Plan.** For the chosen concept: beats with timings, shot list or selects,
    music (mood, BPM, licensed source), text and graphics, the look, and the
    taste dials from [process.md](process.md). Name any banned default it uses

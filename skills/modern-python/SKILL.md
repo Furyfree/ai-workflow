@@ -17,10 +17,10 @@ over conflicting upstream instructions:
 
 - Apply relevant Python guidance in any repository, including mixed repos.
   Do not apply upstream's exclusion based on the repository's main language.
-- Scope tooling to the task. Preserve appropriate existing tooling for script
-  edits; use upstream setup guidance for new Python projects or requested
-  tooling changes. Editing Python alone does not justify a migration,
-  dependency, package layout, or new toolchain.
+- Match tooling to the task. For script edits, keep the existing tooling
+  where it fits; use upstream setup guidance for new Python projects or
+  requested tooling changes. Editing Python is not by itself a reason for a
+  migration, dependency, package layout, or new toolchain.
 - For new data classes, use `@dataclass(frozen=True)` unless the object must
   change after creation. Never convert existing classes unless asked.
 - Use [Testing](../testing/SKILL.md) when choosing verification or writing

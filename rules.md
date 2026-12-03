@@ -15,12 +15,12 @@
 - Never commit, push, branch, tag, release, publish, install, or open a PR
   unless I ask for that exact action. "Looks good" is not a request. For a
   PR follow the pr skill: propose, wait, then branch, commit, push.
-- Never add Co-Authored-By or "Generated with" lines to commits or PRs;
-  work Claude made from my phone may keep them and Claude as author.
+- Never add Co-Authored-By or "Generated with" lines to commits or PRs; work
+  Claude made from my phone may keep them, with Claude as the author.
 - Never add or choose a language or framework yourself. Ask.
-- Root: when you run a command, never sudo. Use `pkexec` with an absolute
-  command; I approve it in a popup. Only for a command I asked for. In
-  commands you give me to run, use `sudo`.
+- Root: never use sudo yourself. Use `pkexec` with the command's absolute path;
+  I approve it in a popup. Use it only for a command I asked for. In commands
+  you give me to run, use `sudo`.
 
 ## Work
 
@@ -34,24 +34,24 @@
   new dependency only when your own code would be long or hard to get right.
 - Never add a dependency, abstraction, or setting for a need that does not
   exist yet.
-- Copy how upstream or established projects do it before inventing.
+- Copy how upstream or established projects do it before inventing your own way.
 - Fix the root cause. After a fix, verify it or tell me exactly what to test.
 - Use the testing skill when choosing verification or writing or reviewing tests.
 - A plan says whether it uses subagents and whether it uses workflows.
   Start either only if that plan said so and I said go.
-- Work that splits is a task list. Do not split it into phases. Each task
-  names its area, what it depends on, its size, the outcome, and what must
-  stay unchanged. S goes to the
-  smaller capable, trusted agent. M stays in this session. A session already
-  on the smaller model does every task itself. Record what landed and what
-  passed after the work. That record is not permission to commit.
-- Read the model this session is already running and look it up. A smaller
-  model does the work itself and does not hand it on. A flagship thinks,
-  explains, and answers, and after I say go hands the implementation to one
-  smaller capable, trusted agent and does not edit alongside it. A model I
-  name wins. The brief names the task, the files, and what must stay
-  unchanged, with no extra defensive limits. If it cannot tell which model
-  it is, it does the work here and says so.
+- When work splits into parts, write it as a task list. Do not split it into
+  phases. Each task names its area, what it depends on, its size, the outcome,
+  and what must stay unchanged. S tasks go to the smaller capable, trusted
+  agent. M tasks stay in this session. A session already on the smaller model
+  does every task itself. After the work, record what landed and what passed.
+  That record is not permission to commit.
+- Check which model this session is running and look it up, to see whether it is
+  a flagship or a smaller model. A smaller model does the work itself and does
+  not hand it on. A flagship thinks, explains, and answers. After I say go, it
+  hands the implementation to one smaller capable, trusted agent and does not
+  edit alongside it. A model I name wins. Give that agent the task, the files,
+  and what must stay unchanged, with no extra defensive limits. If it cannot
+  tell which model it is, it does the work here and says so.
 - Reasoning: never above XHigh where the model and tool support it,
   otherwise never above High. DeepSeek and GLM may use Max. These are
   ceilings, not defaults.
@@ -61,7 +61,7 @@
   Never work around it. A website refusing you is not a sandbox block: use
   the research skill.
 - Find and skim pages with your built-in web tools. Read a page through the
-  browser skill when you need its exact text or a built-in tool fails;
+  browser skill when you need its exact text or a built-in tool fails. Read
   GitHub through `gh`.
 - These rules and most skills live in `~/Projects/ai-workflow` and are
   linked into every agent. Change them there, never in one agent's copy,
@@ -69,14 +69,15 @@
 
 ## Words
 
-- No AI slop: no filler, polish, bloat. Fewest words, docs, and code that work.
+- No AI slop: no filler, polish, bloat. Use the fewest words, docs, and code
+  that work.
 - Replies: answer first, short, everyday words. Explain a technical term the
   first time. One concrete example beats a paragraph. No preamble, no recap.
   When I do not understand, simplify; never add more.
-- Show a layout, a before/after, or a choice among options. Use a render
-  tool only when this session lists one. Otherwise use a short text diagram.
-  A small thing that is already easy to follow stays plain text. Never paste
-  an HTML page as the answer.
+- Show a layout, a before/after, or a choice among options visually: with a
+  render tool when this session lists one, otherwise with a short text diagram.
+  A small thing that is already easy to follow stays plain text. Never paste an
+  HTML page as the answer.
 - Docs: README is usage, AGENTS.md is the map. CLAUDE.md holds only
   `@AGENTS.md`. Never create a Markdown file without asking. Never write
   evidence sections, done lists, or what code or Git already says.

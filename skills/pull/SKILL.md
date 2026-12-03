@@ -5,9 +5,9 @@ description: Preview and pull remote changes into the current branch. Use when t
 
 # Pull
 
-The request to pull is the go for this flow; every step below still waits
-where it says so. Ask each question with the agent's question prompt
-(AskUserQuestion in Claude Code), not in chat; use chat only without one.
+The request to pull is the go for this flow; every step below still waits where
+it says so. Ask each question with the agent's question prompt (AskUserQuestion
+in Claude Code), not in chat; use chat only when there is no such prompt.
 
 1. Check `git status`. Stop on a detached HEAD, an unfinished merge or
    rebase, a shallow clone, or a sparse checkout, and say so. With no
@@ -25,7 +25,7 @@ where it says so. Ask each question with the agent's question prompt
      If local commits are already on another remote branch, stop and ask.
 5. Never stash, reset, or commit pending work for a pull.
 6. Conflicts: show each conflicted file, propose a resolution as a diff, and
-   apply it only after a yes. Otherwise `git rebase --abort` and say so.
-   Binary files and secrets: leave them to the user.
+   apply it only after a yes. Otherwise `git rebase --abort` and say so. Leave
+   conflicts in binary files or secrets to the user.
 7. After the pull, show the new state. If local commits are unpushed, ask
    separately whether to push; never force.

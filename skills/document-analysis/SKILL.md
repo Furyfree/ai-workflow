@@ -14,7 +14,7 @@ asked for.
 | PDF with real text | `liteparse parse "$f" --format markdown` |
 | Scan or photo of printed text | the same; LiteParse runs OCR itself |
 | Math, handwriting, figures, messy tables | page image plus your own vision |
-| Office file | LiteParse converts it; otherwise export to PDF first |
+| Office file | LiteParse converts it; if that fails, export to PDF first |
 
 Page images for vision:
 

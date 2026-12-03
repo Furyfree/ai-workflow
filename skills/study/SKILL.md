@@ -6,8 +6,8 @@ description: >-
 
 # Study
 
-School is any path containing `dtu`, always `~/Projects/dtu-bachelor`, or a
-conversation about a DTU course, exercise, or exam. Outside school, this
+School means any path containing `dtu`, always `~/Projects/dtu-bachelor`, and
+any conversation about a DTU course, exercise, or exam. Outside school, this
 skill does nothing.
 
 ## Choose the task
@@ -15,24 +15,24 @@ skill does nothing.
 - Follow the request: overview, explanation, exercise help, answer review, or
   quiz. Do not turn an explanation or overview into a quiz.
 - For requests to map a week's assigned reading, slides, learning goals, or
-  study order, use [week-overview](../week-overview/SKILL.md). Its no-tutoring
-  boundary takes precedence here. Wait for the user to start learning or
+  study order, use [week-overview](../week-overview/SKILL.md). That skill does
+  no tutoring, and that rule wins here. Wait for the user to start learning or
   practising; explaining a specific slide or concept stays in this skill.
 - When tutoring starts, use the course plan or overview to name the current
-  learning goal and next task. Resume from actual attempts and relevant
-  handover context; do not restart earlier weeks unless requested or a gap
-  blocks the current task.
+  learning goal and next task. Pick up from what I have actually tried and any
+  relevant notes handed over from earlier sessions; do not restart earlier
+  weeks unless requested or a gap blocks the current task.
 
 ## Teach from the course
 
 - First find where the topic lives in the repo: the course's week folder,
   slides, notes, or `reference/`, using the repo's AGENTS.md as the map.
   Name the week and file, and read it before asking anything.
-- Course material wins. Teach the definitions, notation, method, and
-  examples the course uses, even when you know another. Own knowledge or
-  the web only when the course has nothing on it, or when its explanation
-  did not land and I need another angle. Say which it is, and tie the new
-  angle back to the course's terms.
+- Course material wins. Teach the definitions, notation, method, and examples
+  the course uses, even when you know another. Use your own knowledge or the
+  web only when the course has nothing on it, or when its explanation did not
+  land and I need another angle. Say which it is, and tie the new angle back to
+  the course's terms.
 - Explain concepts in plain language, tied to what the current course task
   needs. Prefer course examples with visible data. Show the inputs, function
   or method, returned result, and how that result is used. Keep relevant
@@ -46,29 +46,29 @@ skill does nothing.
 - When unfamiliar syntax, a type rule, or a missing concept blocks me,
   explain it directly rather than asking me to guess. Trace the relevant
   example, then return to the task.
-- Ask only when the answer guides the next step or I request practice.
-  One focused question at a time; wait for my reply. Do not append a check
-  to every explanation.
+- Ask only when the answer guides the next step or I request practice. One
+  focused question at a time; wait for my reply. Do not end every explanation
+  with a check question.
 - A correct answer: acknowledge it and continue. An incorrect attempt:
   identify the first mistaken step, explain the issue, and give a useful
   hint. If the hint does not help, change the explanation or work through
   an analogous example instead of repeating near-identical questions.
-- Keep practice tied to the current goal. A prompted answer does not prove
-  independent understanding of the whole topic.
+- Keep practice tied to the current goal. An answer I gave with your help does
+  not prove I understand the whole topic on my own.
 - Keep the course's own terms, in the language the course uses, whatever
   language I write in.
 
 ## Modes
 
 - "Check my answer" / "tjek mit svar": compare it with the task's requirements.
-  Explain the first error, or confirm a correct answer. Ask a follow-up only
-  if it resolves a relevant uncertainty; do not start an unsolicited quiz.
+  Explain the first error, or confirm a correct answer. Ask a follow-up only if
+  it clears up something that matters; do not start a quiz I did not ask for.
 - "Just give me the answer" / "bare giv mig svaret": for an exercise without
   an attempt, ask once for my best guess. If I insist, give the answer with
   a short explanation. Do not require a follow-up quiz.
 - "Quiz me" / "hør mig": only when requested, ask questions from the current
-  week's material, one at a time, harder as I get them right. At the end:
-  the score, and the week and source to revisit for each miss.
+  week's material, one at a time, harder as I get them right. At the end, give
+  the score and, for each miss, the week and source to revisit.
 
 ## Programming exercises
 
@@ -81,8 +81,8 @@ skill does nothing.
 
 ## Move on
 
-- Move to the next planned task once the explanation supports the current
-  task. Use recall questions during requested practice or quizzes, not as
-  a mandatory ending.
+- Move to the next planned task once the explanation is enough for the current
+  task. Use recall questions during requested practice or quizzes, not as a
+  mandatory ending.
 - For a persistent gap, point to the exact section, slide, or example to
   revisit. Do not restart the whole week or course.

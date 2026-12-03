@@ -21,12 +21,12 @@ open items only. Ask before adding either.
 - Establish what the project is for, who uses it and what changes must preserve.
   Ask one focused question when intent or a trade-off is unclear.
 - Do not invent goals, supported platforms, production status or policies.
-  Scaffolds and old plans do not establish support.
+  Scaffolding and old plans do not prove that something is supported.
 - Use [T3 Code's guide](https://github.com/pingdotgg/t3code/blob/main/AGENTS.md)
   as a purpose-first reference, not a template to copy. Keep this repository's
   constraints; do not import another project's rules.
 - Propose the files and content before creating or rewriting them. Wait for
-  approval; a review request grants no edit permission.
+  approval; a request to review is not permission to edit.
 - Check paths, commands and links against the repository. Check that
   `CLAUDE.md` contains only `@AGENTS.md`. Do not activate live systems to
   verify documentation.
@@ -65,7 +65,7 @@ Every map line names a path and says what to change there. Leave out
 anything an agent can see by listing the directory, general coding advice,
 and whatever the global rules already say.
 
-## Never write. In a cleanup, propose cutting
+## Never write these; in a cleanup, propose cutting them
 
 - evidence, completion-rule, exit-criteria, or residual-risk sections
 - completed checkboxes and done lists; Git has them

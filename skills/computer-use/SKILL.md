@@ -19,7 +19,7 @@ precedence over them.
 
 Pick the route:
 
-1. No app involved: a command, file, or API. No desktop.
+1. No app involved (a command, file, or API): do not use a desktop.
 2. Finding something in an app, such as a setting or a menu: use the app
    itself, not its config files.
 3. The app is open on my desktop: use it there (`computer-use-linux`).
@@ -50,38 +50,39 @@ Setup:
   (`mcp_permissions`): Brave, Obsidian, VS Code, and the Windows VM. Run
   Brave through agent-browser, as in [browser](../browser/SKILL.md), step 4.
   Never point it at my Brave profile or import one.
-- Closing a window does not always quit the app: VS Code's launcher exits
-  and its own process keeps running. When done, close your windows, end
-  each one's process (`pid` in `workspace_list_windows`) that outlives it,
-  then stop the workspace; Obsidian crashes if you stop it under the app.
-  Never end any other process.
+- Closing a window does not always quit the app: VS Code's launcher exits and
+  its own process keeps running. When done, close your windows. If a window's
+  process (`pid` in `workspace_list_windows`) keeps running after the window
+  closes, end it. Then stop the workspace; Obsidian crashes if you stop the
+  workspace while it is still running. Never end any other process.
 - Settings and dialogs can open as separate windows: in the hidden desktop,
   take a whole-screen `workspace_screenshot` rather than a window one.
 - Values on settings pages are plain text, which `interactive_only` drops:
   read them from a screenshot or the full tree.
-- The viewer fills its picture and crops what does not fit, so start the
-  hidden desktop in the picture's shape. The picture is the viewer window
-  minus 30x125, or without a viewer, the logical size (pixels / scale) of
-  the monitor it will open on, minus 40x170 on Hyprland and 46x175 on Niri.
-  Use width 1920 and height 1920 x picture height / width.
+- The viewer scales the hidden desktop to fill its picture and crops what does
+  not fit, so start the hidden desktop in the picture's shape. The picture is
+  the viewer window minus 30x125. Without a viewer, it is the logical size
+  (pixels / scale) of the monitor it will open on, minus 40x170 on Hyprland and
+  46x175 on Niri. Use width 1920 and height = 1920 x picture height / picture
+  width.
 - When I ask to watch, open the viewer with `workspace_open_viewer` and
   treat it as an app you opened on my desktop (below); close it with
   `workspace_close_viewer`. If I set it to Read only or Pause, stop and tell
   me.
 
 My desktop runs Hyprland or Niri; `$XDG_CURRENT_DESKTOP` says which. The
-commands for each follow these rules.
+commands for each come after these rules.
 
 - Start apps through the compositor, never from your shell, which can carry
   the host app's variables (T3 Code's `ELECTRON_RUN_AS_NODE` breaks Electron
   apps).
-- Give each app you open its own empty workspace: on the monitor I am not
-  focused on when there are two, otherwise on mine. Tell me the workspace
-  number I see and the monitor.
+- Give each app you open its own empty workspace: with two monitors, on the one
+  I am not focused on; otherwise on mine. Tell me the workspace number I see and
+  the monitor.
 - Open one app at a time. Note the window IDs before launching; the new one
   is your window. Check where it landed and move it if needed.
-- Target windows by their ID, never by pid: an app's windows share one pid,
-  so a pid can hit mine.
+- Target windows by their ID, never by pid: an app's windows share one pid, so a
+  pid can hit my windows.
 - Before you start, note my workspace and whether the app is running
   (`pgrep -x`; `-f` also matches your own command). When done:
   1. Close only windows and tabs you opened, unless I asked to keep them;
@@ -92,22 +93,23 @@ commands for each follow these rules.
      Never end any other process.
   3. Return me to that workspace unless I ask otherwise.
   4. Call `complete_interaction`, so I know you have finished.
-- Brave, VS Code, Obsidian, and Claude Desktop list their controls; use
-  them by element. Noctalia, T3 Code, Signal, and other apps work only by
-  screenshot and coordinates.
+- Brave, VS Code, Obsidian, and Claude Desktop expose their controls as
+  elements; use them by element. Noctalia, T3 Code, Signal, and other apps work
+  only by screenshot and coordinates.
 - VS Code asks whether to trust a folder it has not opened before; answer
   No.
 - Noctalia always runs on my desktop (route 3): open its settings with
   `noctalia msg settings-open [section]` and work from screenshots.
-- The Windows VM: a "Windows VM" window is route 3; otherwise run
-  `windows-vm launch` in the hidden desktop. Booting takes minutes: wait up
-  to about ten for "Windows started successfully" in `docker logs windows`
-  and then the window, rather than treating it as hung. Inside it, work only
-  by screenshot and coordinates. Never use its web console or type its
-  password; the launcher signs in. Close it with `windows-vm stop`, never
+- The Windows VM: if a "Windows VM" window is open, use route 3; otherwise run
+  `windows-vm launch` in the hidden desktop. Booting takes minutes: wait up to
+  about ten minutes for "Windows started successfully" in `docker logs windows`
+  and then the window, rather than treating it as hung. Inside it, work only by
+  screenshot and coordinates. Never use its web console or type its password;
+  the launcher signs in. Close it with `windows-vm stop`, never
   `workspace_close_window`, which leaves FreeRDP hung and Windows running.
-- Fields without a click action, such as Brave's address bar, are clicked
-  by coordinates and move my mouse; use the app's shortcut, such as Ctrl+L.
+- Fields without a click action, such as Brave's address bar, can only be
+  clicked by coordinates, which moves my mouse; use the app's shortcut instead,
+  such as Ctrl+L.
 
 On Hyprland:
 
@@ -120,13 +122,13 @@ On Hyprland:
   `emptym` is an empty one on my monitor. IDs differ from the numbers I
   see: on the desktop, the second monitor's IDs 6-10 show as 1-5. Pass IDs
   to Hyprland.
-- Windows are `address:<address>` in `hyprctl clients -j`. An app already
-  running, such as my Brave, or one whose launcher hands off, such as
-  VS Code, ignores the workspace rule and takes my focus. Move it:
+- Hyprland names windows `address:<address>`; find them in `hyprctl clients -j`.
+  An app already running, such as my Brave, or one whose launcher hands off,
+  such as VS Code, ignores the workspace rule and takes my focus. Move it:
   `hyprctl dispatch 'hl.dsp.window.move({ workspace = "<id>", window = "address:<address>", follow = false })'`.
-- My workspace is `hyprctl activeworkspace -j`. Close with
-  `hyprctl dispatch 'hl.dsp.window.close({ window = "address:<address>" })'`
-  and return me with `hyprctl dispatch 'hl.dsp.focus({ workspace = "<id>" })'`.
+- Find my workspace with `hyprctl activeworkspace -j`. Close with
+  `hyprctl dispatch 'hl.dsp.window.close({ window = "address:<address>" })'` and
+  return me with `hyprctl dispatch 'hl.dsp.focus({ workspace = "<id>" })'`.
 - The viewer is class `agent-workspace-linux-viewer` in `hyprctl clients`.
 
 On Niri:
@@ -146,18 +148,18 @@ On Niri:
   `niri msg action move-window-to-workspace --window-id <id> --focus false <name>`
   and close it with `niri msg action close-window --id <id>`. When done,
   focus each monitor's earlier workspace, then my window.
-- With two monitors, `screenshot` and the screenshot in `get_app_state`
-  fail: Niri's screenshot service takes one monitor. Pass
+- With two monitors, `screenshot` and the screenshot in `get_app_state` fail:
+  Niri's screenshot service captures only one monitor. Pass
   `include_screenshot: false`, capture a monitor with
-  `grim -o <output> -s 0.5 <file>` in a temporary directory, and read the
-  file. Never use Niri's screenshot actions, such as
-  `niri msg action screenshot-window`: they also copy to my clipboard.
-  Clicks by coordinate are then refused: use elements and keys, and tell me
-  when an app needs coordinates. With one monitor, try `screenshot` first.
+  `grim -o <output> -s 0.5 <file>` in a temporary directory, and read the file.
+  Never use Niri's screenshot actions, such as
+  `niri msg action screenshot-window`: they also copy to my clipboard. Clicks by
+  coordinate are then refused: use elements and keys, and tell me when an app
+  needs coordinates. With one monitor, try `screenshot` first.
 - The viewer opens at half width. Start the hidden desktop with
   `open_viewer: false`, open the viewer like an app, and widen it with
   `niri msg action set-window-width --id <id> 100%`. Its app ID is
-  `agent-workspace-linux-viewer`, its size `layout.window_size`.
+  `agent-workspace-linux-viewer`, and its size is in `layout.window_size`.
 
 Never:
 

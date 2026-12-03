@@ -8,26 +8,28 @@ description: Read captions and inspect online videos with yt-dlp. Use for a YouT
 ## Choose the task
 
 - Follow the user's instructions and the conversation's existing purpose.
-  A video offered as evidence in a discussion means check that evidence.
+  If a video is offered as evidence in a discussion, check that evidence.
 - For a bare link with no clear purpose, ask one question before fetching:
   "Summarize (Recommended) or transcribe?" Use the user's language and wait.
-- Respect a timestamp in the URL. Read surrounding context for a question
-  about that moment; read the whole caption track for a whole-video summary.
+- Respect a timestamp in the URL. For a question about that moment, read
+  the captions around it; read the whole caption track for a whole-video
+  summary.
 
 ## Tools
 
 Use the installed `yt-dlp`. Nimbus manages Fedora's `yt-dlp` package;
-ai-workflow only links this skill. Check missing tools and report them;
-do not install or update anything without permission.
+ai-workflow only links this skill. If a tool is missing, report it; do not
+install or update anything without permission.
 
-For YouTube, reuse Node from Mise with `--js-runtimes node`. When the
-package lacks `yt-dlp-ejs`, add `--remote-components ejs:github` to fetch
-upstream's challenge scripts. See [upstream setup][ejs] for supported
-runtimes and changes. `ffmpeg` is needed for clips and frame extraction.
+For YouTube, use the Node that Mise installs with `--js-runtimes node`.
+When the package lacks `yt-dlp-ejs`, add `--remote-components ejs:github`
+to fetch upstream's challenge scripts. See [upstream setup][ejs] for
+supported runtimes and changes. `ffmpeg` is needed for clips and frame
+extraction.
 
 Work in a temporary directory. Quote URLs, disable playlists and ignore
-personal yt-dlp configuration. Bound retries and stop on access errors;
-do not read browser cookies or try other accounts without permission.
+personal yt-dlp configuration. Limit retries and stop on access errors; do
+not read browser cookies or try other accounts without permission.
 
 ## Read captions first
 
@@ -67,7 +69,8 @@ Ask before adding a speech-to-text tool or using an external service.
 If the answer depends on a screen, diagram, or demonstration, fetch only
 the relevant clip with `--download-sections '*START-END'` and use ffmpeg
 to extract frames. Inspect the images with an available image-viewing tool.
-Consult `yt-dlp --help` for flags rather than downloading a whole playlist.
+Never download a whole playlist; check `yt-dlp --help` for a flag that
+fetches only the part you need.
 
 Link claims to video timestamps. Say whether the evidence came from
 captions or inspected frames; do not claim to have watched unseen visuals

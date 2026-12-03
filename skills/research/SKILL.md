@@ -15,17 +15,17 @@ stop.
 
 Name the failure first:
 
-- Your network refused it: the request never left the session, such as a
-  cloud sandbox's network setting or a proxy error. Routes through the same
-  network fail too; say so.
+- Your network refused it: the request never left the session, for example
+  because of a cloud sandbox's network setting or a proxy error. Routes
+  through the same network fail too; say so.
 - The site refused it: HTTP 401, 403 or 429, a challenge page, or "access
   denied".
 - Empty page: the page needs JavaScript.
 - Summary only: the fetch tool returned a model's summary, so a missing detail
   may still be on the page.
 
-Search with Pi's `web_search` (provider `codex` or `claude`), otherwise the
-harness's own search. Then take the first route that answers:
+Search with Pi's `web_search` (provider `codex` or `claude`), or, without it,
+the harness's own search. Then take the first route that answers:
 
 1. GitHub: read the file or API through `gh` or raw.githubusercontent.com, not
    the rendered page.

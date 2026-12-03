@@ -17,9 +17,9 @@ Change nothing on GitHub before the user answers step 3.
      edges { starredAt node { nameWithOwner description pushedAt isArchived
      } } } }`
 
-   Where a `totalCount` is over 100, fetch the rest with `after:` first; a
-   repository missed here would lose its list in step 4. New stars are
-   those in no list. None: say so and stop.
+   If a `totalCount` is over 100, fetch the rest with `after:` before going
+   on; a repository missed here would lose its list in step 4. New stars are
+   stars that are in no list. If there are none, say so and stop.
 2. Judge each new star against the repositories already in the lists and
    what the user uses: installed commands (`command -v`), `~/Projects/nix`,
    the skills in `~/Projects/ai-workflow`, and `byrne-homelab/homelab`. Read
@@ -28,16 +28,16 @@ Change nothing on GitHub before the user answers step 3.
 3. Report one numbered list in three groups, one line per star with the
    reason, then stop:
    - Unstar: name what already does the job.
-   - Replace: the list it joins and the older star it pushes out, which is
-     unstarred.
+   - Replace: the list it joins and the older star it pushes out; that older
+     star gets unstarred.
    - Add: the list it joins.
 
    After the list, name any star that could improve a skill or the setup.
    Change no skill here.
-4. Apply only what the user answers, by number or by quoting a line; a
-   comment on a line changes that line. Unstar with
+4. Apply only what the user approves, by number or by quoting a line. A
+   comment on a line changes that item as the comment says. Unstar with
    `gh api -X DELETE user/starred/<owner>/<repo>`. File with the
    `updateUserListsForItem` mutation, `itemId` from
-   `gh api repos/<repo> --jq .node_id`. It replaces all of a repository's
-   lists, so include the lists it is already in.
+   `gh api repos/<repo> --jq .node_id`. The mutation replaces every list the
+   repository is in, so include the lists it is already in.
 5. Fetch again. Report what changed and which stars are still in no list.

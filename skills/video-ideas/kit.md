@@ -14,8 +14,8 @@ project.
 - Music rights: personal or commercial, monetised or not, which platforms
 - Footage and photos available, and who has them
 - Consent: Datatilsynet judges each case; guests at bars, gyms and private
-  events usually must agree before they are published, concert crowds usually
-  need not
+  events usually must agree before they are published; concert crowds usually
+  do not need to
 
 ## Music
 
@@ -49,7 +49,7 @@ project.
 | Caveat | Handwriting for family, holiday and birthday notes |
 | JetBrains Mono | Code, tutorials, data labels |
 
-Check each face has æ, ø and å.
+Check that each font has æ, ø and å.
 
 ## LUTs, overlays and stock
 
@@ -57,9 +57,9 @@ Check each face has æ, ø and å.
   Official conversion LUTs: Sony (S-Log2/3), DJI (D-Log M), Apple Log (Apple
   Developer downloads), GoPro Labs, Canon, Panasonic V-Log, Blackmagic (inside
   Resolve). Q-DDL's free creative LUTs are CC BY 4.0.
-- Make grain instead of downloading packs: ffmpeg `noise=c0s=8:c0f=t+u`, tuned
-  between about 6 and 12 by eye. Make light leaks in EffectCraft from blurred
-  warm gradients in screen mode at 10–30 %.
+- Make grain instead of downloading packs: ffmpeg `noise=c0s=8:c0f=t+u`, with
+  the strength (8) tuned between about 6 and 12 by eye. Make light leaks in
+  EffectCraft from blurred warm gradients in screen mode at 10–30 %.
 - Stock: Pexels and Pixabay (no credit; no reselling unaltered copies, no
   trademarks, no implied endorsement, Pexels no political use), Unsplash
   (photos), Mixkit (check each clip; some can't be used in monetised video).
@@ -102,6 +102,6 @@ Name files `YYYYMMDD_slug_type_variant_v###.ext`, for example
 - Watch every export start to finish, with sound and muted
 - Credits in the description; licence proof in `00_admin/licences/`
 - Masters and project files with their fonts, LUTs and overlays, so the edit
-  reopens
-- 3-2-1 backup: three copies, two kinds of media, one off-site; drop proxies
-  and renders
+  can be reopened
+- 3-2-1 backup: three copies, two kinds of media, one off-site; leave out
+  proxies and renders

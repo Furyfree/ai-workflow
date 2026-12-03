@@ -2,14 +2,15 @@
 
 Creativity comes from process more than effects. Murch's priority order decides
 every cut: emotion (51 %), story (23 %), rhythm (10 %), eye-trace (7 %), 2D
-plane (5 %), 3D space (4 %). When something must give, sacrifice from the
-bottom up.
+plane (5 %), 3D space (4 %). When you cannot keep them all, give up the ones at
+the bottom first.
 
 ## Method
 
 1. Three concepts. Before cutting, write three one-paragraph concepts that
-   differ in structure (chronological, by theme, or starting at the peak),
-   song, opening hook and ending. Pick by fit to the brief and the feeling.
+   differ in structure (chronological, by theme, or starting at the peak), song,
+   opening hook and ending. Pick the one that best fits the brief and the
+   feeling.
 2. Constraints. Pick two or three per project, such as: cuts and one
    transition type only, two fonts, no speed ramps, music without voice-over,
    under 60 s, one accent colour.

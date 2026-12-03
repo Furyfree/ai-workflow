@@ -7,17 +7,19 @@ description: Commit, and optionally push, on the current branch. Use when the us
 
 The request to commit is the go for this flow; every step below still waits
 where it says so. Ask each question with the agent's question prompt
-(AskUserQuestion in Claude Code), not in chat; use chat only without one.
+(AskUserQuestion in Claude Code), not in chat; use chat only when there is no
+such prompt.
 
 1. Check `git status`. Stop on a detached HEAD or an unfinished merge,
    rebase, cherry-pick, or revert, and say so.
-2. Scope is what is staged. With nothing staged, ask: Everything, Pick files,
-   or Cancel. Stage nothing before the answer. With nothing to commit but
-   unpushed commits, go to step 6 and offer Push or Cancel.
+2. Commit only what is staged. If nothing is staged, ask: Everything, Pick
+   files, or Cancel. Stage nothing before the answer. If there is nothing to
+   commit but there are unpushed commits, go to step 6 and offer Push or
+   Cancel.
 3. Read the staged diff. If it may contain a secret (key, token, password,
    private key, `.env`), show the file and line with the value masked, and
    ask for an explicit yes. Never print the value.
-4. Draft one message. Subject: the prefix and wording of
+4. Draft one message. Subject: match the prefix and wording of
    `git log --oneline -15`, imperative, at most 72 characters, aim for 50, no
    trailing period. Add a body only for a reason the diff does not show;
    never restate the diff. Use the user's guidance if given.
@@ -28,9 +30,9 @@ where it says so. Ask each question with the agent's question prompt
 6. Commit with the message as approved. Push only if chosen, to that
    destination. Never use `--no-verify`, `--amend`, `--force`, or
    `--no-gpg-sign`.
-7. A failed hook or commit: show the error, keep staging, do not retry. A
-   rejected push because the remote has new commits: offer the pull skill;
-   never force. Signing and push go through 1Password. A signing error or
-   `Permission denied (publickey)` usually means it is locked: ask me to
-   unlock it, then retry once. Never turn off signing or change the remote
-   to get around it.
+7. A failed hook or commit: show the error, keep staging, do not retry. If
+   the push is rejected because the remote has new commits, offer the pull
+   skill; never force. Signing and push go through 1Password. A signing error
+   or `Permission denied (publickey)` usually means 1Password is locked: ask
+   me to unlock it, then retry once. Never turn off signing or change the
+   remote to get around it.

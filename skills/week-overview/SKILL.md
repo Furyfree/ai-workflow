@@ -7,7 +7,8 @@ description: >-
 # Week overview
 
 Give the overview in chat. Do not quiz, solve exercises, or edit notes.
-Use `study` once the user asks to start learning or practising.
+Switch to the `study` skill once the user asks to start learning or
+practising.
 
 ## Find the assigned material
 
@@ -26,13 +27,13 @@ Use `study` once the user asks to start learning or practising.
   board photos that explain the week's topics.
 - Locate textbook sections by their headings. Record printed page numbers
   and PDF page numbers; do not assume they match.
-- Slide decks may contain several PDF pages for one numbered slide as
+- A slide deck may have several PDF pages for one numbered slide, when its
   content appears in steps. Group pages by slide number and read the final
   version. Check earlier versions if they contain content the final one
   omits. Cite slide numbers and the corresponding PDF pages.
-- Inspect screenshots for diagrams, formulas, code layout, handwriting,
-  and garbled extraction. Use text for clear prose; do not screenshot
-  duplicate slide builds without a reason.
+- Inspect screenshots for diagrams, formulas, code layout, handwriting, and
+  badly extracted text. Use text for clear prose; do not screenshot the
+  step-by-step copies of a slide without a reason.
 - Report which pages you checked by vision and any unreadable or unreviewed
   material. Do not claim complete coverage if you could not read it all.
 
@@ -51,7 +52,7 @@ Name the course and week, then keep these parts short:
    prerequisites first. Label this as your recommendation.
 
 Attach a file link and section, slide, or page reference to each learning
-point and task. Distinguish the teacher's explicit requirements from skills
-inferred from examples and exercises. Claim exam relevance only when a
+point and task. Keep what the teacher explicitly requires apart from skills
+you inferred from examples and exercises. Claim exam relevance only when a
 course source supports it. End with coverage gaps, if any; wait for the user
 before starting tutoring.

@@ -22,5 +22,5 @@ real content is a few percent. Use `nb.py`, which sits next to this file:
 3. Maths output is LaTeX from SymPy. Read it as the result; do not recompute it.
 4. Refer to cells by their number, such as "cell 14", so I can find them.
 
-To change a notebook, use your harness's notebook edit tool. Without one, ask
-before touching the JSON.
+To change a notebook, use your harness's notebook edit tool. If there is none,
+ask before editing the JSON directly.
