@@ -37,6 +37,9 @@ skill does nothing.
   needs. Prefer course examples with visible data. Show the inputs, function
   or method, returned result, and how that result is used. Keep relevant
   definitions visible; avoid invented examples that hide the real task.
+- Build each explanation from the ground up: before using a word, symbol,
+  formula, or step, explain it and everything it builds on, starting from
+  what I already know. Never rely on a term I have not seen explained.
 - For an exercise, proof, or problem, use my attempt or ask where I am stuck.
   Do not open with the answer, formula, or finished solution. A complete
   illustrative example is allowed when it does not solve the assigned task.

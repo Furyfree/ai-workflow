@@ -63,6 +63,9 @@
 - Find and skim pages with your built-in web tools. Read a page through the
   browser skill when you need its exact text or a built-in tool fails;
   GitHub through `gh`.
+- These rules and most skills live in `~/Projects/ai-workflow` and are
+  linked into every agent. Change them there, never in one agent's copy,
+  unless the change is only for that agent or one repository.
 
 ## Words
 
