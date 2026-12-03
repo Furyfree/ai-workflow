@@ -6,7 +6,6 @@ One set of rules and skills for OpenCode, Claude Code, Codex, Grok, and Pi.
 nix develop --no-warn-dirty
 just install              # link rules, skills, and Pi extensions
 just install --force      # replace conflicts; back up real files and folders
-just install --autonomous # link rules with autonomous.md for agent VMs
 just install --uninstall  # remove only links and MCP servers from here
 ```
 
