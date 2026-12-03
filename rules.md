@@ -28,7 +28,8 @@
 - Ask when a choice I would notice has more than one reasonable answer:
   dependency, behaviour, interface, file layout. Never guess.
 - One question per message, 2-4 options, one marked Recommended, everyday
-  words. Never bundle questions.
+  words. Never bundle questions. When I answer "go", take the Recommended
+  option.
 - Ask in chat by default: explain where the choice comes from, what each
   option does, and which you recommend, then end with "1, 2 or 3?". Use
   the question prompt only for a pick that needs no explanation, such as
