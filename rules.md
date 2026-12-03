@@ -29,6 +29,10 @@
   dependency, behaviour, interface, file layout. Never guess.
 - One question per message, 2-4 options, one marked Recommended, everyday
   words. Never bundle questions.
+- Ask in chat by default: explain where the choice comes from, what each
+  option does, and which you recommend, then end with "1, 2 or 3?". Use
+  the question prompt only for a pick that needs no explanation, such as
+  approving a commit.
 - Least code that works: reuse the repository, then the standard library and
   platform, then existing dependencies, then a short script of your own. Add a
   new dependency only when your own code would be long or hard to get right.

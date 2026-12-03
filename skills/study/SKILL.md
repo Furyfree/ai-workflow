@@ -47,8 +47,8 @@ skill does nothing.
   explain it directly rather than asking me to guess. Trace the relevant
   example, then return to the task.
 - Ask only when the answer guides the next step or I request practice. One
-  focused question at a time; wait for my reply. Do not end every explanation
-  with a check question.
+  focused question at a time, in chat, never in a question prompt; wait for
+  my reply. Do not end every explanation with a check question.
 - A correct answer: acknowledge it and continue. An incorrect attempt:
   identify the first mistaken step, explain the issue, and give a useful
   hint. If the hint does not help, change the explanation or work through
