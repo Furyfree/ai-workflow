@@ -12,6 +12,7 @@ __pycache__/
 *.py[cod]
 result
 result-*
+.generated/
 
 # Secrets and agent runtime state must never land here
 .env

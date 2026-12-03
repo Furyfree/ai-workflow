@@ -5,6 +5,7 @@ the computer-use MCP servers with Claude Code."""
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -26,6 +27,11 @@ def parse_args() -> argparse.Namespace:
         "--uninstall",
         action="store_true",
         help="remove only this repository's links and MCP servers",
+    )
+    parser.add_argument(
+        "--autonomous",
+        action="store_true",
+        help="link rules with autonomous.md in place of the Permission section",
     )
     return parser.parse_args()
 
@@ -81,7 +87,26 @@ def link(
     return backup
 
 
-def rule_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
+def autonomous_rules(repo: Path) -> Path:
+    """Write rules.md with its Permission section replaced by autonomous.md."""
+    rules = (repo / "rules.md").read_text(encoding="utf-8")
+    replacement = (repo / "autonomous.md").read_text(encoding="utf-8").rstrip() + "\n\n"
+    combined, count = re.subn(
+        r"^## Permission\n.*?(?=^## )",
+        lambda _: replacement,
+        rules,
+        count=1,
+        flags=re.DOTALL | re.MULTILINE,
+    )
+    if count != 1:
+        raise SystemExit("rules.md has no '## Permission' section followed by another")
+    path = repo / ".generated/rules-autonomous.md"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(combined, encoding="utf-8")
+    return path
+
+
+def rule_links(home: Path, rules: Path) -> Iterator[tuple[Path, Path]]:
     # Grok reads Claude's global rules file.
     for name in (
         ".claude/CLAUDE.md",
@@ -91,7 +116,7 @@ def rule_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
     ):
         target = home / name
         if target.parent.is_dir():
-            yield repo / "rules.md", target
+            yield rules, target
 
 
 def skill_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
@@ -185,8 +210,15 @@ def main() -> None:
     repo = Path(__file__).resolve().parent
     home = Path(os.environ["HOME"]).absolute()
     backup = None
+    rules = (
+        autonomous_rules(repo)
+        if args.autonomous and not args.uninstall
+        else repo / "rules.md"
+    )
     for source, target in chain(
-        rule_links(repo, home), skill_links(repo, home), extension_links(repo, home)
+        rule_links(home, rules),
+        skill_links(repo, home),
+        extension_links(repo, home),
     ):
         backup = link(
             source,

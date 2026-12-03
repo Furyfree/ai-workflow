@@ -96,6 +96,32 @@ class InstallTest(unittest.TestCase):
         self.assertFalse((box.home / ".config").exists())
         self.assertFalse((box.home / ".local/state/ai-workflow-backup").exists())
 
+    def test_autonomous_swaps_only_the_permission_section(self) -> None:
+        box = sandbox(self)
+        (box.repo / "rules.md").write_text(
+            "## Permission\n\n- ask first\n\n## Work\n\n- do it\n"
+        )
+        (box.repo / "autonomous.md").write_text("## Permission (agent VM)\n\n- go\n")
+        rules = box.home / ".claude/CLAUDE.md"
+
+        box.install("--autonomous")
+        self.assertEqual(
+            rules.read_text(),
+            "## Permission (agent VM)\n\n- go\n\n## Work\n\n- do it\n",
+        )
+        self.assertNotIn("ask first", rules.read_text())
+        self.assertEqual((box.home / ".codex/AGENTS.md").read_text(), rules.read_text())
+
+        box.install("--force")
+        self.assertEqual(rules.readlink(), box.repo / "rules.md")
+        self.assertIn("ask first", rules.read_text())
+
+        box.install("--autonomous", "--force")
+        self.assertNotIn("ask first", rules.read_text())
+
+        box.install()
+        self.assertEqual(rules.readlink(), box.repo / "rules.md")
+
     def test_real_files_stay_without_force_and_are_backed_up_with_force(self) -> None:
         box = sandbox(self)
         rules = box.home / ".claude/CLAUDE.md"

@@ -21,6 +21,7 @@ agent configuration or accounts.
 ## Major areas
 
 - `rules.md`: shared habits and permissions.
+- `autonomous.md`: the Permission section for agent VMs, linked by `install.py --autonomous`.
 - `skills/` and `vendor/`: workflows, trigger phrases, and upstream skill copies.
 - `extensions/` and `tests/`: Pi tools, terminal UI, and behavioural checks.
 - `install.py`: links, backups, ownership, and pruning in agent homes.
