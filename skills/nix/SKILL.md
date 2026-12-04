@@ -1,11 +1,16 @@
 ---
 name: nix
-description: Write, change, or review Nix - flake.nix, dev shells, packages, overlays, NixOS, nix-darwin and Home Manager. Use for "add a dev shell", "add a flake", "package this for Nix", "update this package", "is X in unstable yet", "where should this tool go", "tilføj en dev shell", "pak det til Nix", "opdater pakken", "er X kommet i unstable", "hvor skal værktøjet ligge". Not for running commands inside an existing dev shell or for diagnosing a running machine.
+description: Write, change, or review Nix - flake.nix, dev shells, packages, overlays, NixOS, nix-darwin and Home Manager. Use for "add a dev shell", "add a flake", "set up Nix in this repo", "package this for Nix", "update this package", "is X in unstable yet", "where should this tool go", "tilføj en dev shell", "sæt Nix op i projektet", "pak det til Nix", "opdater pakken", "er X kommet i unstable", "hvor skal værktøjet ligge". Not for running commands inside an existing dev shell or for diagnosing a running machine.
 ---
 
 # Nix
 
 The repository's AGENTS.md wins where it differs.
+
+These are the defaults until something better comes along. Before a setup
+plan or a new approach, check what Nix and the tools' own docs recommend now
+with the research skill; when that differs, say so and propose updating this
+skill.
 
 ## Where a tool goes
 
@@ -33,13 +38,19 @@ Never state versions or option names from memory.
 
 - Use one `nixpkgs` input on `nixos-unstable`, with `legacyPackages`; no
   flake-utils or flake-parts.
-- Use `mkShellNoCC`; use `mkShell` only when something compiles C.
+- Use `mkShellNoCC`; use `mkShell` when something compiles or links native
+  code, such as C, Rust or Swift.
 - List the systems the repo runs on through `lib.genAttrs`.
 - Tools in `packages`, plain variables in `env`. `shellHook` only for values
   that need the shell, such as `$HOME`.
 - Python: uv, with `UV_PYTHON` from Nix and `UV_PYTHON_DOWNLOADS = "never"`.
   The language's own tool manages project dependencies and their lock file.
-- Run checks as `nix develop --command just <recipe>`.
+- Add `.envrc` with `use flake`, and `/.direnv` to `.gitignore`, so editors
+  load the shell through nix-direnv; I run `direnv allow` once.
+- devenv only when a repo needs several services started together; just
+  recipes first.
+- Run checks as `nix develop --command just <recipe>`, also with direnv, and
+  name that command in AGENTS.md.
 
 ## Packages
 
