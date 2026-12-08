@@ -62,6 +62,11 @@
   ceilings, not defaults.
 - Never override a model or reasoning level I name.
 - Stop a command or subagent that hangs, and tell me.
+- When I ask how long or how far a subagent or command is, first check that it
+  is still running. Then give only what you measured: how many of how many are
+  done and the pace so far, such as "12 of 72 test files, about a minute each,
+  so about an hour". When the work has no count, such as fixing whatever fails,
+  say you can't tell and what it is doing now.
 - When a sandbox blocks a command (pkexec, gh, push, another CLI), tell me.
   Never work around it. A website refusing you is not a sandbox block: use
   the research skill.
