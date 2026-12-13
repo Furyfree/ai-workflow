@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlencode
@@ -164,19 +165,30 @@ def update(vendor: Path) -> None:
     # Keep staging and backups on the vendor filesystem for directory renames.
     with tempfile.TemporaryDirectory(prefix=".update-", dir=vendor) as directory:
         workspace = Path(directory)
+
+        def prepare(entry: Source) -> tuple[Source, Path | None]:
+            commit = latest_commit(entry)
+            if commit == entry.commit and (vendor / entry.name / "LICENSE").is_file():
+                return entry, None
+            updated = replace(entry, commit=commit)
+            return updated, stage_skill(updated, workspace)
+
         updates: list[tuple[Source, Path]] = []
         lines: list[str] = []
-        for entry in entries:
-            if isinstance(entry, str):
-                lines.append(entry)
-                continue
-            commit = latest_commit(entry)
-            updated = replace(entry, commit=commit)
-            if commit == entry.commit and (vendor / entry.name / "LICENSE").is_file():
-                print(f"up to date: {entry.name}")
-            else:
-                updates.append((updated, stage_skill(updated, workspace)))
-            lines.append(updated.line())
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            results = executor.map(
+                prepare, (entry for entry in entries if isinstance(entry, Source))
+            )
+            for entry in entries:
+                if isinstance(entry, str):
+                    lines.append(entry)
+                    continue
+                updated, staged = next(results)
+                if staged is None:
+                    print(f"up to date: {entry.name}")
+                else:
+                    updates.append((updated, staged))
+                lines.append(updated.line())
         apply_updates(vendor, workspace, updates, "".join(lines))
         for source, _ in updates:
             original = next(

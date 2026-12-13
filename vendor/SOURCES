@@ -5,11 +5,11 @@ stop-slop	hardikpandya/stop-slop	.	8da1f030185bdfe8471220585162991eaeb970e9	MIT
 brainstorm	maragudk/skills	brainstorm	e21aa4f3bdd882d3025bad362e65d3144c93b0d9	MIT
 modern-python	trailofbits/skills	plugins/modern-python/skills/modern-python	123037ec8aed26f0d86327cc39137ee5043e5deb	CC-BY-SA-4.0
 use-modern-go	JetBrains/go-modern-guidelines	plugin/skills/use-modern-go	b63e517a2d44e664d09fec2cb69eca67eecdd44c	Apache-2.0
-rust-best-practices	morganlinton/BeautifulRust	skills/rust-best-practices	3385ca73169c1631775627c258b2757d0ad1c13f	MIT
-rust-review	morganlinton/BeautifulRust	skills/rust-review	3385ca73169c1631775627c258b2757d0ad1c13f	MIT
+rust-best-practices	morganlinton/BeautifulRust	skills/rust-best-practices	a67ca6d276519a2efecdb5a2932a43048c3e7ded	MIT
+rust-review	morganlinton/BeautifulRust	skills/rust-review	82ade5eeda7d37fc832089e7e2d20a55129271d9	MIT
 rust-port	morganlinton/BeautifulRust	skills/rust-port	a3c06a27f7f3dc0e25a36981670be42181accf94	MIT
-computer-use-linux	agent-sh/computer-use-linux	skills/computer-use-linux	38304d54b746851bf9b6090c63dc2053d5ba6fb7	MIT
-agent-workspace-linux	agent-sh/agent-workspace-linux	skills/agent-workspace-linux	354170113041e214f2299fbc709e5514c89b3536	MIT
+computer-use-linux	agent-sh/computer-use-linux	skills/computer-use-linux	dff5b3e3c1134d6dee2880ccfa2ae6cdae9e3ca8	MIT
+agent-workspace-linux	agent-sh/agent-workspace-linux	skills/agent-workspace-linux	1b12b84117759b68a5da8eef774716a73a3d270a	MIT
 eas-app-stores	expo/skills	plugins/expo/skills/eas-app-stores	c5e536273b6b4a7a3ad5dd9d74b6098c15138b21	MIT
 eas-hosting	expo/skills	plugins/expo/skills/eas-hosting	e577fe1524106faa3b241430874cb3c495e6b9db	MIT
 eas-observe	expo/skills	plugins/expo/skills/eas-observe	335359577cbb61cf4097c14ac88ee2609726c85f	MIT

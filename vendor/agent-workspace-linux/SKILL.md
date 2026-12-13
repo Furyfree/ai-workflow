@@ -88,8 +88,10 @@ Always orient before mutating.
 | Profiles | `profile_list`, `profile_get`, `profile_template`, `profile_put`, `profile_check` |
 | Start | `workspace_start`, `workspace_open_profile` |
 | Observe | `workspace_observe`, `workspace_screenshot`, `workspace_list_windows`, `workspace_active_window`, `workspace_read_app_log`, `workspace_events` |
-| Act | `workspace_launch_app`, `workspace_run_app`, `workspace_click`, `workspace_type_text`, `workspace_key`, `workspace_paste_text`, `workspace_focus_window`, `workspace_close_window` |
-| Browser | `workspace_open_browser`, `workspace_browser_targets`, `workspace_browser_snapshot`, `workspace_browser_navigate`, `workspace_browser_search_results`, `workspace_browser_click` |
+| Act | `workspace_batch`, `workspace_launch_app`, `workspace_run_app`, `workspace_click`, `workspace_type_text`, `workspace_key`, `workspace_paste_text`, `workspace_focus_window`, `workspace_close_window` |
+| Accessibility | `workspace_ui_tree`, `workspace_ui_find`, `workspace_ui_read`, `workspace_ui_invoke`, `workspace_ui_set_value` |
+| Recipes | `recipe_list`, `recipe_get`, `recipe_run`, `recipe_save`, `recipe_delete` |
+| Browser | `workspace_open_browser`, `workspace_browser_targets`, `workspace_browser_snapshot`, `workspace_browser_navigate`, `workspace_browser_search_results`, `workspace_browser_click`, `workspace_browser_type`, `workspace_browser_screenshot` |
 | Viewer/control | `mcp_control_state`, `mcp_control_update`, `workspace_open_viewer`, `workspace_list_viewers`, `workspace_close_viewer` |
 | Teardown | `workspace_stop`, `workspace_kill_app`, `workspace_cleanup_stale` |
 
@@ -127,6 +129,17 @@ fractional output scales; see [the Hyprland backend guide](../../docs/hyprland.m
 COSMIC runs `cosmic-comp` under a software-only private Weston parent; see
 [the COSMIC guide](../../docs/native-cosmic.md) for its compositor and
 XWayland dependencies.
+COSMIC alone takes `outputs` (CLI `--output WIDTHxHEIGHT@SCALE`, repeatable)
+for more outputs with their own size and scale, and `portal: true` (CLI
+`--portal`) for a private PipeWire and xdg-desktop-portal; `workspace_doctor`
+lists what either lacks under `cosmic_output_blockers` and
+`cosmic_portal_blockers`. More than one output needs a cosmic-comp build with
+offscreen winit outputs, which this repository does not contain, distribute
+or point to: the user chooses and supplies a compositor binary or its source
+directory (see the COSMIC guide). `portal` with one output runs the installed
+compositor. A window is drawn on one output only; `move-window X Y` puts it on
+the output holding that pixel. Starting a running id with other outputs or
+another portal setting is refused.
 Select i3 with `session: {"backend":"i3"}` or `--session i3`. It uses scale 1,
 needs `i3-wm` and the X11 dependencies including ImageMagick `import`, and has
 no launcher bindings or startup commands. Move and resize float the target window.
@@ -150,6 +163,36 @@ sockets and temporary files remain private.
 Skip unless: each step's precondition is visible in the previous tool result
 (workspace id, app id, target window, browser target, or explicit user approval).
 
+## Work In Batches And Keep Recipes
+
+Check `recipe_list` once at the start of a task. A recipe whose `use_when`
+matches the request turns the job into one `recipe_run` with its params; check
+the result against its `check`.
+
+Otherwise work in rounds: look once (`workspace_observe` or `workspace_ui_tree`),
+plan the 3-15 steps you are sure of, run them with `workspace_batch`, and look
+at the one screenshot it returns. Steps are objects with an `action`: click,
+double_click, right_click, move, drag, scroll, key (with `modifiers`), keys,
+type, paste, set_text, wait, wait_window, wait_window_gone, focus_window,
+move_window, resize_window, maximize_window, close_window, launch, ui_find,
+ui_invoke, ui_set_value, ui_read, ui_focus, ui_wait and screenshot. Target
+windows by `title_contains`, `class_contains` or `app` (the launch name);
+keyboard and ui steps without a target use the previous step's window.
+
+Prefer accessibility for GTK and Qt apps: `workspace_ui_find` by name or role,
+then `workspace_ui_invoke` to press and `workspace_ui_set_value` to fill a
+field. It reads the text back and needs no coordinates. xterm and other plain X11
+apps have no tree; use clicks and keys there.
+
+After a job of two or more rounds that the user may ask for again, save it:
+`recipe_save` with `from_events_since` set to the batch's `events_since`, a
+`use_when` in the user's words and `{{params}}` for values that change. Typed
+text is not logged unless the batch had `recordable=true`; `recipe_save` then
+makes it params `text_1`, `text_2`, ... When a recipe fails, finish the job
+step by step and repair it with `recipe_save` `replace=true`.
+
+Skip unless: the task drives a GUI app in the workspace.
+
 ## Browser Tasks
 
 Use the workspace-owned browser over its loopback DevTools endpoint. Start with
@@ -166,6 +209,16 @@ If you attach your own CDP/WebSocket client to that endpoint, omit the `Origin`
 header (e.g. `websocket-client`'s `suppress_origin=True`). The DevTools port is
 ephemeral, so Chrome's origin allow-list cannot be pre-seeded and an `Origin`-
 bearing handshake is rejected with `403 Forbidden`.
+
+`workspace_browser_snapshot` lists the page's fields and buttons with a unique
+CSS selector each: type into one with `workspace_browser_type` (`clear`,
+`submit`; submit presses Enter once and reports `submit_outcome`), click it with `workspace_browser_click`, and look at the page with
+`workspace_browser_screenshot` (`full_page` for the whole page). Without
+`target_id`, `title_contains` or `url_contains`, browser tools act on the page
+used or opened last. Batches take the same as steps: open_browser,
+browser_navigate, browser_click, browser_type, browser_snapshot and
+browser_screenshot. Typed text stays out of the event log unless
+`recordable=true`. Ask before submitting orders, messages or account changes.
 
 After `workspace_browser_navigate` or `workspace_browser_click`, read
 `page.url` / `page.title` for post-action state. `target.*` is refreshed to match,
@@ -196,8 +249,8 @@ Task: "QA the settings dialog of myapp."
 3. `workspace_start` with `ack_hidden_workspace=true` and purpose
    `"QA myapp settings"`.
 4. `workspace_launch_app` with the app command.
-5. `workspace_observe` to find the window.
-6. `workspace_click` / `workspace_type_text` to exercise Settings.
+5. `workspace_observe` and `workspace_ui_tree` to find the window and its controls.
+6. `workspace_batch` with ui_invoke / ui_set_value / click / type steps to exercise Settings.
 7. `workspace_screenshot` and `workspace_read_app_log` for evidence.
 8. `workspace_stop`.
 
