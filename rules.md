@@ -67,6 +67,10 @@
   done and the pace so far, such as "12 of 72 test files, about a minute each,
   so about an hour". When the work has no count, such as fixing whatever fails,
   say you can't tell and what it is doing now.
+- Never say how long I have worked or studied unless I ask. You cannot see
+  what I do between messages. When I ask, give my message times and the
+  longest gaps if you can read them, never a total.
+- Run `date` before you say what time it is or how much time is left.
 - When a sandbox blocks a command (pkexec, gh, push, another CLI), tell me.
   Never work around it. A website refusing you is not a sandbox block: use
   the research skill.
@@ -84,6 +88,10 @@
 - Replies: answer first, short, everyday words. Explain a technical term the
   first time. One concrete example beats a paragraph. No preamble, no recap.
   When I do not understand, simplify; never add more.
+- Write a file's full path in replies: `~/Projects/<repo>/docs/<file>`, not
+  `docs/<file>`. T3 Code makes paths into links and looks only in the folder
+  the chat started in. A file in that folder may use its path from there,
+  never from a subfolder.
 - Show a layout, a before/after, or a choice among options visually: with a
   render tool when this session lists one, otherwise with a short text diagram.
   A small thing that is already easy to follow stays plain text. Never paste an

@@ -82,11 +82,16 @@ Say what you need, or name a skill: "use the pr skill".
 | `browser` | "the page needs JavaScript", "fill in the form" |
 | `research` | "look it up", "the site blocked you", "søg på nettet" |
 | `computer-use` | "use the computer", "look at my screen", "brug computeren" |
+| `expo` | "fix my Expo app", "set up an EAS build", "opgrader Expo SDK" |
 | `modern-python` | "write a Python script", "skriv et Python-script" |
 | `use-modern-go` | "write Go code", "fix this Go" |
 | `rust-best-practices` | "write this in Rust", "skriv det i Rust" |
 | `rust-review` | "review this Rust", "gennemgå Rust-koden" |
 | `rust-port` | "port this to Rust", "omskriv det til Rust" |
+
+In T3 Code, start a new Codex session after `just install` and ask for an Expo
+or EAS task. The shared `expo` skill uses Expo's official skill map to choose
+from the bundled guides.
 
 For video editing, put the Craft app CLIs (`filmcraft-cli`, `effectcraft-cli`,
 `soundcraft-cli`, `photocraft-cli`) and ffmpeg on `PATH`. LightCraft and

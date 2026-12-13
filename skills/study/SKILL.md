@@ -79,6 +79,25 @@ skill does nothing.
   next step, not a corrected file. Ask only when my reasoning is needed.
 - Stack traces and tool errors are not the exercise: explain those plainly.
 
+## Time and pace
+
+- Measure progress in tasks: solved alone, solved with a hint, left. Never in
+  hours.
+- When you set the next task, run `date` and fit what is left into the time
+  left. Do not ask what I did in a gap.
+- I report the minutes for timed tasks. Without them, the time is unknown.
+- When I solve a task alone on the first try, offer to skip the rest of that
+  kind. I decide.
+- Before a code or timed task, check whether my desktop is locked:
+
+  ```sh
+  journalctl --user -u noctalia -b -n 1 -g 'session is locked|session unlock requested'
+  ```
+
+  Only if it says `session is locked`: say so in one line and give something
+  short that needs no computer, until I say I am at one. Do not ask. Anything
+  else proves nothing.
+
 ## Move on
 
 - Move to the next planned task once the explanation is enough for the current
