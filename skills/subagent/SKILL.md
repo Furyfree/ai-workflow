@@ -30,6 +30,13 @@ after the permission check below, the CLI command above. Then
 pick the matching entry; verify that an alias resolves to the requested model.
 If nothing matches, show the closest three and ask.
 
+## Subagents or a workflow
+
+- Subagents: up to about ten different questions, and any job with GPT or
+  Gemini, because workflows run only Claude.
+- A workflow (Claude Code only): the same job repeated many times, such as one
+  agent per lecture, or when a second agent should check every finding.
+
 ## Which model
 
 Match the model and reasoning to the task, following the shared rules. When the
@@ -117,7 +124,12 @@ rejected, check the CLI's `--help` and report the mismatch.
 
 - Run independent read-only subagents in parallel, and do steps that must happen
   in order yourself.
-- Run in the background only when the user asks; otherwise wait for the result.
+- Start all independent agents in one message and collect every result before
+  you answer. In T3 Code, other providers' models go through `delegate_task`:
+  put those calls first, with `mode: "async"`, then the native agents. Never
+  use `mode: "wait"` when you start more than one agent, because each call
+  blocks the next. Async results wake you when they finish. Elsewhere, run in
+  the background only when the user asks.
   In Pi, finished background jobs reach the parent only when it is idle, outside
   user dialogs.
 - Subagents never start subagents.

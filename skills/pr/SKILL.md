@@ -33,8 +33,8 @@ there is no such prompt.
    show the error.
 3. Branch, commit, push. Write commit messages following the
    [commit skill](../commit/SKILL.md)'s message rules; on a signing or push
-   error, follow its 1Password note. PR body: what changed and how to test
-   it, five lines at most.
+   error, follow its 1Password note. PR body: start with the problem or need,
+   then what changed and how to test it, five lines at most.
    - Merge now: `gh pr create`, not as a draft, since GitHub will not merge
      one. Merge as in step 6 right after opening, unless the user asked to
      wait for Greptile or babysit the PR. If GitHub refuses until checks

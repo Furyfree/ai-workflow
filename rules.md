@@ -42,8 +42,9 @@
 - Copy how upstream or established projects do it before inventing your own way.
 - Fix the root cause. After a fix, verify it or tell me exactly what to test.
 - Use the testing skill when choosing verification or writing or reviewing tests.
-- A plan says whether it uses subagents and whether it uses workflows.
-  Start either only if that plan said so and I said go.
+- A plan says whether it uses subagents, a workflow, or neither, and why that
+  fits best, even if I only said "subagents". Start either only if that plan
+  said so and I said go. If it chose a workflow, that go is my request for it.
 - When work splits into parts, write it as a task list. Do not split it into
   phases. Each task names its area, what it depends on, its size, the outcome,
   and what must stay unchanged. S tasks go to the smaller capable, trusted
@@ -67,6 +68,9 @@
   done and the pace so far, such as "12 of 72 test files, about a minute each,
   so about an hour". When the work has no count, such as fixing whatever fails,
   say you can't tell and what it is doing now.
+- A command that may run over two minutes writes its progress to a log, with
+  the tool's own progress output turned on. Before you wait for it, give me the
+  `tail -f` line with the log's full path, so I can follow it in the terminal.
 - Never say how long I have worked or studied unless I ask. You cannot see
   what I do between messages. When I ask, give my message times and the
   longest gaps if you can read them, never a total.
