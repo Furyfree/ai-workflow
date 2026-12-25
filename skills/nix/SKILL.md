@@ -42,11 +42,22 @@ Never state versions or option names from memory.
   code, such as C, Rust or Swift.
 - List the systems the repo runs on through `lib.genAttrs`.
 - Tools in `packages`, plain variables in `env`. `shellHook` only for values
-  that need the shell, such as `$HOME`.
+  that need the shell, such as `$HOME`, and to turn on the repo's Git hooks.
+- Secrets: `.githooks/pre-commit` runs betterleaks on staged changes, turned on
+  by `core.hooksPath` in `shellHook`. A repo that uses Lefthook, such as Loft,
+  runs it there. Exceptions go in `.betterleaks.toml`, which is read only when
+  passed with `-c`.
+- `justfile`: `just check` runs every check at once and `just fix` repairs what
+  it can. Give each recipe a comment and a group. In a new repo, copy
+  `flake.nix`, `justfile` and `.githooks` from `~/Projects/homelab` and swap
+  the tools; in an existing one keep its names, such as Loft's `just verify`.
 - Python: uv, with `UV_PYTHON` from Nix and `UV_PYTHON_DOWNLOADS = "never"`.
   The language's own tool manages project dependencies and their lock file.
 - Add `.envrc` with `use flake`, and `/.direnv` to `.gitignore`, so editors
-  load the shell through nix-direnv; I run `direnv allow` once.
+  load the shell through nix-direnv. Exclude `.direnv` in tools that do not
+  read `.gitignore`, such as basedpyright and Biome: it links to all of
+  nixpkgs. The README lists what to run once per clone, starting with
+  `direnv allow`, which I run myself.
 - devenv only when a repo needs several services started together; just
   recipes first.
 - Run checks as `nix develop --command just <recipe>`, also with direnv, and
@@ -67,10 +78,17 @@ Take the first that works:
 - Newer than the channel: use an overlay guarded by
   `lib.versionOlder prev.<pkg>.version "<version>"`, with a comment linking
   the nixpkgs PR, so it switches itself off once the channel catches up.
+- A patch: use `fetchpatch`, applied only while `pkgs.<pkg>.version` is the
+  version it was made for, so it drops out at the next release. Link an issue
+  that says when to remove it. Tell me that every machine then compiles the
+  package itself.
 - For a new hash: set `hash = lib.fakeHash;`, build, and copy the hash from
   the error. When `src` changes, update `cargoHash`, `vendorHash` or
   `npmDepsHash` too.
-- Flakes ignore files Git does not track: `git add` new files first.
+- Flakes ignore files Git does not track: `git add` new files first. Never use
+  `path:.` to get around it: it copies ignored files such as `.env` into the
+  Nix store, where every user can read them. Only system builds in the nix repo
+  need `path:`, for their ignored `local/` data.
 
 ## NixOS, nix-darwin, Home Manager
 

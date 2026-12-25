@@ -1,7 +1,7 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.3.5/schema.json",
 	"files": {
-		"includes": ["**/*.ts", "*.json", "!!**/node_modules", "!!vendor"]
+		"includes": ["**/*.ts", "*.json", "!!**/node_modules", "!!.direnv", "!!vendor"]
 	},
 	"formatter": {
 		"indentStyle": "tab",

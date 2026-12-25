@@ -3,11 +3,13 @@
 One set of rules and skills for OpenCode, Claude Code, Codex, Grok, and Pi.
 
 ```sh
-nix develop --no-warn-dirty
+direnv allow              # once per clone; loads the tools when you enter the folder
 just install              # link rules, skills, and Pi extensions
 just install --force      # replace conflicts; back up real files and folders
 just install --uninstall  # remove only links and MCP servers from here
 ```
+
+`nix develop` does the same without direnv.
 
 The installer links `rules.md` as each agent's global instructions, and links
 skills into `~/.agents/skills`, or `~/.claude/skills` for Claude. It also
@@ -25,7 +27,7 @@ machines. Elsewhere, install what the parts you use need.
 | --- | --- |
 | [Python 3](https://www.python.org/downloads/) | `install.py`, `update_vendor.py`, `notebook` |
 | [Git](https://git-scm.com/downloads) | `commit`, `pull`, `pr`, `subagent` |
-| [Nix](https://nixos.org/download/) | Development: `nix develop` brings just, pnpm, uv and the checkers |
+| [Nix](https://nixos.org/download/), [direnv](https://direnv.net/) with [nix-direnv](https://github.com/nix-community/nix-direnv) | Development: the shell brings just, pnpm, uv and the checkers |
 | [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/anomalyco/opencode), [Grok](https://www.npmjs.com/package/@xai-official/grok), [Pi](https://github.com/earendil-works/pi) | The agents you use; `subagent` and `validate` call them |
 | [GitHub CLI](https://cli.github.com/) | `pr`, `github-stars`, `research`, Pi's git tools |
 | [Tangled CLI](https://cli.tangled.org/) | `tangled` |
@@ -42,19 +44,11 @@ machines. Elsewhere, install what the parts you use need.
 
 ## Development
 
-On x86-64 Linux:
+Once per clone, run `direnv allow` and `just setup`. Then `just check` runs
+every check at the same time, and `just fix` repairs what the tools can.
 
-```sh
-nix develop
-pnpm install --frozen-lockfile --ignore-scripts
-uv sync --locked
-just lint
-just typecheck-python
-just typecheck-typescript
-just test
-```
-
-Use `just format` to format code. Run Just inside the Nix shell.
+Entering the shell also turns on a scan that stops a commit with a secret in
+it. `just` lists every command.
 
 ## Skills
 

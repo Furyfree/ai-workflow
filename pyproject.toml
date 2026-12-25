@@ -16,7 +16,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 pythonVersion = "3.13"
 venvPath = "."
 venv = ".venv"
-exclude = ["vendor", "node_modules", ".venv", "**/__pycache__"]
+exclude = ["vendor", "node_modules", ".direnv", ".venv", "**/__pycache__"]
 # Allow dynamic CLI/JSON values, ignored side-effect results, and multiline strings.
 reportAny = false
 reportUnusedCallResult = false

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Through Nix, so commits from an editor or an agent are scanned too.
+exec nix develop --command betterleaks git --staged --no-banner --redact -v .
