@@ -132,7 +132,8 @@ rejected, check the CLI's `--help` and report the mismatch.
   the background only when the user asks.
   In Pi, finished background jobs reach the parent only when it is idle, outside
   user dialogs.
-- Subagents never start subagents.
+- Subagents never start subagents, except [council](../validate/SKILL.md)
+  members, which may start research workers.
 - Report a subagent that times out as unavailable. Do not retry it silently.
 - Check the results against the code before using them, and say which model
   did what.
