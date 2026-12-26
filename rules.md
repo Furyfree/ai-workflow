@@ -79,8 +79,10 @@
   Never work around it. A website refusing you is not a sandbox block: use
   the research skill.
 - Find and skim pages with your built-in web tools. Read a page through the
-  browser skill when you need its exact text or a built-in tool fails. Read
-  GitHub through `gh`.
+  browser skill when you need its exact text or a built-in tool fails.
+- Read GitHub through `gh`. For a read, put the parameters in the URL, as in
+  `gh api "search/issues?q=..."`, or use `gh search`. `-X GET` and `-f` make
+  Claude ask me first.
 - These rules and most skills live in `~/Projects/ai-workflow` and are
   linked into every agent. Change them there, never in one agent's copy,
   unless the change is only for that agent or one repository.
