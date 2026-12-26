@@ -1,6 +1,7 @@
 # ai-workflow
 
-One set of rules and skills for OpenCode, Claude Code, Codex, Grok, and Pi.
+One set of rules and skills for OpenCode, Claude Code, Codex, Grok, Pi, and
+Gemini (through Antigravity's `agy`).
 
 ```sh
 direnv allow              # once per clone; loads the tools when you enter the folder
@@ -12,11 +13,12 @@ just install --uninstall  # remove only links and MCP servers from here
 `nix develop` does the same without direnv.
 
 The installer links `rules.md` as each agent's global instructions, and links
-skills into `~/.agents/skills`, or `~/.claude/skills` for Claude. It also
-registers the computer-use tools with Claude once Nix has installed them; Grok
-reads them from Claude. Restart agent sessions after changing instructions;
-rerun the installer after adding or removing skills or extensions. Without Nix,
-use Python 3 and `./install.py` with the same flags.
+skills into `~/.agents/skills`, plus `~/.claude/skills` for Claude and
+`~/.gemini/config/skills` for Gemini. It also registers the computer-use tools
+with Claude once Nix has installed them; Grok reads them from Claude. Restart
+agent sessions after changing instructions; rerun the installer after adding or
+removing skills or extensions. Without Nix, use Python 3 and `./install.py`
+with the same flags.
 
 ## Requirements
 
@@ -25,10 +27,10 @@ machines. Elsewhere, install what the parts you use need.
 
 | Tool | Needed for |
 | --- | --- |
-| [Python 3](https://www.python.org/downloads/) | `install.py`, `update_vendor.py`, `notebook` |
+| [Python 3](https://www.python.org/downloads/) | `install.py`, `update_vendor.py`, `notebook`, `subagent` with Gemini |
 | [Git](https://git-scm.com/downloads) | `commit`, `pull`, `pr`, `subagent` |
 | [Nix](https://nixos.org/download/), [direnv](https://direnv.net/) with [nix-direnv](https://github.com/nix-community/nix-direnv) | Development: the shell brings just, pnpm, uv and the checkers |
-| [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/anomalyco/opencode), [Grok](https://www.npmjs.com/package/@xai-official/grok), [Pi](https://github.com/earendil-works/pi) | The agents you use; `subagent` and `validate` call them |
+| [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/anomalyco/opencode), [Grok](https://www.npmjs.com/package/@xai-official/grok), [Pi](https://github.com/earendil-works/pi), [Antigravity CLI](https://antigravity.google/) (`agy`, for Gemini) | The agents you use; `subagent` and `validate` call them |
 | [GitHub CLI](https://cli.github.com/) | `pr`, `github-stars`, `research`, Pi's git tools |
 | [Tangled CLI](https://cli.tangled.org/) | `tangled` |
 | [1Password SSH agent](https://www.1password.dev/ssh/agent) with [commit signing](https://www.1password.dev/ssh/git-commit-signing) | Signing and pushing in `commit`, `pull`, `pr` |

@@ -88,6 +88,8 @@ def rule_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
         ".codex/AGENTS.md",
         ".config/opencode/AGENTS.md",
         ".pi/agent/AGENTS.md",
+        # T3 Code copies this link into its own Gemini profile.
+        ".gemini/AGENTS.md",
     ):
         target = home / name
         if target.parent.is_dir():
@@ -106,7 +108,12 @@ def skill_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
             if not source.is_dir() or source.name.startswith("."):
                 continue
             name = source.name
-            targets = [home / ".agents/skills" / name, home / ".claude/skills" / name]
+            targets = [
+                home / ".agents/skills" / name,
+                home / ".claude/skills" / name,
+                # agy reads ~/.agents/skills, but T3 Code only passes on ~/.gemini.
+                home / ".gemini/config/skills" / name,
+            ]
             if directory == "vendor" and (
                 (repo / "skills" / name / "SKILL.md").is_file()
                 or f"../../vendor/{name}/" in wrappers
@@ -117,8 +124,9 @@ def skill_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
                         print(f"pruned: {target}")
                 continue
             yield source, targets[0]
-            if (home / ".claude").is_dir():
-                yield source, targets[1]
+            for agent, target in zip((".claude", ".gemini"), targets[1:], strict=True):
+                if (home / agent).is_dir():
+                    yield source, target
 
 
 def extension_links(repo: Path, home: Path) -> Iterator[tuple[Path, Path]]:
@@ -134,6 +142,7 @@ def prune_links(repo: Path, home: Path) -> None:
     for directory in (
         ".agents/skills",
         ".claude/skills",
+        ".gemini/config/skills",
         ".pi/agent/extensions",
         ".pi/agent/agents",
     ):

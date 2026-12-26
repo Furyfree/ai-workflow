@@ -68,7 +68,7 @@ def sandbox(test: unittest.TestCase) -> Sandbox:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
     shutil.copy(INSTALLER, box.repo / "install.py")
-    for agent in (".claude", ".codex", ".pi/agent"):
+    for agent in (".claude", ".codex", ".gemini", ".pi/agent"):
         (box.home / agent).mkdir(parents=True)
     # A fake claude records its arguments; PATH holds nothing else.
     box.bin.mkdir()
@@ -83,10 +83,13 @@ class InstallTest(unittest.TestCase):
             ".claude/CLAUDE.md": box.repo / "rules.md",
             ".codex/AGENTS.md": box.repo / "rules.md",
             ".pi/agent/AGENTS.md": box.repo / "rules.md",
+            ".gemini/AGENTS.md": box.repo / "rules.md",
             ".agents/skills/alpha": box.repo / "skills/alpha",
             ".claude/skills/alpha": box.repo / "skills/alpha",
+            ".gemini/config/skills/alpha": box.repo / "skills/alpha",
             ".agents/skills/beta": box.repo / "vendor/beta",
             ".claude/skills/beta": box.repo / "vendor/beta",
+            ".gemini/config/skills/beta": box.repo / "vendor/beta",
             ".pi/agent/extensions/x.ts": box.repo / "extensions/x.ts",
         }
         box.install()
@@ -140,6 +143,7 @@ class InstallTest(unittest.TestCase):
         box.install()
         self.assertFalse((box.home / ".agents/skills/beta").is_symlink())
         self.assertFalse((box.home / ".claude/skills/beta").is_symlink())
+        self.assertFalse((box.home / ".gemini/config/skills/beta").is_symlink())
         self.assertTrue(foreign.is_symlink())
 
     def test_claude_mcp_changes_only_our_servers(self) -> None:

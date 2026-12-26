@@ -81,9 +81,23 @@ case "$provider" in
     [[ -z "$model" ]] || cmd+=(--model "$model")
     [[ -z "$effort" ]] || cmd+=(--thinking "$effort")
     ;;
+  agy)
+    ! $events || { echo 'the Pi manager does not support agy; run it without --events' >&2; exit 2; }
+    cmd=(agy --input-format stream-json --output-format stream-json)
+    # agy cannot turn off its helper agents, but these denies hold for them too.
+    deny='"write_file(*)","command(*)","mcp(*)"'
+    [[ "$mode" != review ]] || deny+=',"read_file(*)","read_url(*)","execute_url(*)"'
+    if [[ "$mode" == edit ]]; then
+      cmd+=(--mode accept-edits)
+    else
+      cmd+=(--settings "{\"permissions\":{\"deny\":[$deny]}}")
+    fi
+    [[ -z "$model" ]] || cmd+=(--model "$model")
+    [[ -z "$effort" ]] || cmd+=(--effort "$effort")
+    ;;
   *) echo "unknown CLI: $provider" >&2; exit 2 ;;
 esac
-if [[ "$provider" == grok || "$provider" == opencode ]]; then
+if [[ "$provider" == grok || "$provider" == opencode || "$provider" == agy ]]; then
   tmp="$(mktemp -d)"
   trap 'rm -rf -- "$tmp"' EXIT
   trap 'exit 143' TERM
@@ -92,6 +106,16 @@ if [[ "$provider" == grok || "$provider" == opencode ]]; then
   case "$provider" in
     grok) cmd+=(--prompt-file "$tmp/prompt.txt") ;;
     opencode) cmd+=(-f "$tmp/prompt.txt" -- "Follow the attached task.") ;;
+    agy)
+      # agy silently cuts a prompt at about 190 KB.
+      (($(wc -c <"$tmp/prompt.txt") <= 180000)) || { echo 'prompt is over 180000 bytes; agy would cut it' >&2; exit 2; }
+      # agy -p ignores stdin, so send the task as one JSON line.
+      python3 -I -c 'import json, sys
+prompt = sys.stdin.buffer.read().decode(errors="replace")
+line = {"event": "user", "message": {"content": prompt}}
+sys.stdout.buffer.write(json.dumps(line, ensure_ascii=False).encode() + b"\n")
+' <"$tmp/prompt.txt" >"$tmp/input.jsonl"
+      ;;
   esac
 fi
 # Managed runs stay in the manager's process group; GNU timeout would create
@@ -104,6 +128,27 @@ if $events; then
 else
   # Grok High can exceed five minutes. Bound every standalone caller.
   case "$provider" in
+    agy)
+      status=0
+      timeout -k 5 600 "${cmd[@]}" <"$tmp/input.jsonl" >"$tmp/output.jsonl" || status=$?
+      # agy can exit 0 without an answer: only a SUCCESS result counts.
+      python3 -I -c 'import json, sys
+result = None
+for line in sys.stdin.buffer:
+    try:
+        event = json.loads(line)
+    except ValueError:
+        continue
+    if isinstance(event, dict) and event.get("event") == "result":
+        result = event.get("result")
+if not isinstance(result, dict):
+    sys.exit("agy gave no result")
+if result.get("status") != "SUCCESS":
+    sys.exit("agy {}: {}".format(result.get("status"), result.get("error") or "no answer"))
+sys.stdout.buffer.write(str(result.get("response", "")).encode(errors="replace") + b"\n")
+' <"$tmp/output.jsonl" || { ((status)) || status=1; }
+      exit "$status"
+      ;;
     grok|opencode) timeout -k 5 600 "${cmd[@]}" </dev/null ;;
     *) exec timeout -k 5 600 "${cmd[@]}" ;;
   esac

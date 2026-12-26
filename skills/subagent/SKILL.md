@@ -1,6 +1,6 @@
 ---
 name: subagent
-description: Hand work to another agent or model - native subagents, or the claude, grok, codex, opencode, and pi CLIs. Use when the user says "use a subagent", "use subagents", "brug subagents", or names a model - "ask grok", "have codex review this", "get opus to check", "ask pi", "spørg grok", "få codex til at tjekke". Also when a flagship session hands an approved implementation to one smaller capable, trusted agent - "hand this to a smaller model", "have a smaller model implement", "giv det til en mindre model", "lad en mindre model implementere". Not for the default set of reviewers; use validate. Not when this session is already the smaller model.
+description: Hand work to another agent or model - native subagents, or the claude, grok, codex, agy, opencode, and pi CLIs. Use when the user says "use a subagent", "use subagents", "brug subagents", or names a model - "ask grok", "have codex review this", "get opus to check", "ask pi", "ask gemini", "spørg grok", "spørg gemini", "få codex til at tjekke". Also when a flagship session hands an approved implementation to one smaller capable, trusted agent - "hand this to a smaller model", "have a smaller model implement", "giv det til en mindre model", "lad en mindre model implementere". Not for the default set of reviewers; use validate. Not when this session is already the smaller model.
 ---
 
 # Subagent
@@ -11,9 +11,9 @@ description: Hand work to another agent or model - native subagents, or the clau
 - No provider or model named: use native subagents. If there are none, ask.
 - Provider or model named: use its own CLI below. Use a native subagent only
   if its provider and any requested model are verified and no CLI was requested.
-- Never reach Claude, Grok, or GPT through OpenCode or OpenRouter unless the
-  user says so. At a usage limit, ask whether to use OpenCode and wait;
-  never switch providers or models automatically.
+- Never reach Claude, Grok, GPT, or Gemini through OpenCode or OpenRouter
+  unless the user says so. At a usage limit, ask whether to use OpenCode and
+  wait; never switch providers or models automatically.
 
 CLI routes:
 
@@ -22,6 +22,7 @@ CLI routes:
 | claude, fable, opus, sonnet, haiku | `claude` | aliases in `claude --help` under `--model` |
 | grok | `grok` | `grok models` |
 | codex, gpt | `codex` | no list command: omit `-m` for the default, or pass the id the user names |
+| gemini | `agy` | `agy models` (pick a Gemini one; it lists Claude models too) |
 | pi | `pi` | `pi --list-models [search]` |
 | anything else (glm, deepseek, qwen ...) | `opencode` | `opencode models [provider]` |
 
@@ -99,15 +100,17 @@ Modes go before the CLI name (`--events` is only for the Pi manager):
 - No mode flag: read-only. Claude gets file-reading tools; Grok also selects its
   read-only sandbox. Codex selects read-only for sandboxed commands. OpenCode V2
   gets a temporary read-only agent, not Plan. Pi gets read, grep, find, and ls
-  without extensions.
+  without extensions. `agy` is denied file writes, shell commands, and MCP.
 - `--review`, used by `validate`: Claude gets an empty tool list. Grok keeps
   its file-reading tools because it treats an empty list as all tools.
-  Codex and OpenCode stay as in read-only mode. Pi gets no tools.
+  Codex and OpenCode stay as in read-only mode. Pi gets no tools. `agy` is
+  also denied reading files and URLs.
 - `--edit`: only when the user authorised edits. Uses the CLI's saved permissions.
 
 Every call stops after ten minutes, edits included. The Pi manager handles the
 deadline and process group for `--events`; never use that flag as a standalone
-runner. Split editing work into tasks that finish well inside that. An edit that
+runner. The Pi manager does not support `agy`; use `run.sh` without that flag.
+Split editing work into tasks that finish well inside that. An edit that
 times out may leave partial changes: run `git status` and `git diff`, show the
 user what changed, and wait. Never retry or clean up those edits on your own.
 
@@ -116,7 +119,8 @@ are not OS sandboxes. Trusted CLI hooks, MCP servers, and saved permissions need
 separate checks; the Codex command sandbox does not confine remote tools.
 Editing scope is an instruction, not filesystem enforcement. Native delegation
 is disabled where supported; no command can stop arbitrary shell code from
-starting another program. Never claim stronger isolation than the route
+starting another program. `agy`'s helper agents can't be turned off, but get
+the same limits. Never claim stronger isolation than the route
 provides. OpenCode V2 uses `provider/model#variant` and a private server so
 stopping the owned process also stops its task. If `OPENCODE_CONFIG_CONTENT` is
 already set, stop and say so; never overwrite it silently. If a flag is

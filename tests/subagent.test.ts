@@ -68,7 +68,11 @@ const prompt = readFileSync(fileIndex >= 0 ? args[fileIndex + 1] : 0, 'utf8');
 appendFileSync(${JSON.stringify(join(root, "calls"))}, JSON.stringify({cli, args, prompt, config: process.env.OPENCODE_CONFIG_CONTENT, nested: process.env.AI_WORKFLOW_SUBAGENT, updater: process.env.GROK_DISABLE_AUTOUPDATER}) + '\\n');
 const which = /CASE:(\\w+)/.exec(prompt)?.[1] || 'normal';
 const event = (value) => console.log(JSON.stringify(value));
-if (which === 'stream') {
+if (cli === 'agy') {
+  const result = which === 'fail' ? {status: 'ERROR', error: 'provider failed'} : {status: 'SUCCESS', response: 'fixture answer'};
+  event({event: 'init'});
+  if (which !== 'empty') event({event: 'result', result});
+} else if (which === 'stream') {
   if (cli === 'pi') {
     event({type: 'message_start', message: {role: 'assistant'}});
     event({type: 'message_update', assistantMessageEvent: {type: 'thinking_delta', delta: 'PRIVATE THINKING'}});
@@ -116,7 +120,7 @@ if (which === 'stream') {
   }
 }
 `;
-	for (const name of ["pi", "claude", "grok", "codex", "opencode"])
+	for (const name of ["pi", "claude", "grok", "codex", "opencode", "agy"])
 		writeFileSync(join(bin, name), script, { mode: 0o700 });
 	return bin;
 }
@@ -1256,6 +1260,39 @@ test("launcher retains saved Pi permission extensions for editing without exposi
 	assert.ok(tools.includes("edit"));
 	assert.ok(!tools.includes("subagent"));
 	assert.ok(!tools.includes("codemode"));
+});
+
+test("launcher runs agy through one stream line with per-mode denies and only its answer", async (t) => {
+	const app = harness(t);
+	const run = (flags: string[], input: string) => {
+		const child = exec("bash", [launcher, ...flags, "agy", "chosen", "high"], { cwd: app.root, timeout: 5000 });
+		child.child.stdin?.end(input);
+		return child;
+	};
+	const task = 'review "this"\nø';
+	const writes = ["write_file(*)", "command(*)", "mcp(*)"];
+	for (const [flags, deny] of [
+		[[], writes],
+		[["--review"], [...writes, "read_file(*)", "read_url(*)", "execute_url(*)"]],
+		[["--edit"], undefined],
+	] as const) {
+		assert.equal((await run([...flags], task)).stdout, "fixture answer\n");
+		const call = app.calls().at(-1);
+		assert.ok(call);
+		assert.deepEqual(JSON.parse(call.prompt), { event: "user", message: { content: task } });
+		assert.ok(call.args.join(" ").includes("--input-format stream-json --output-format stream-json"));
+		assert.equal(call.args[call.args.indexOf("--model") + 1], "chosen");
+		assert.equal(call.args[call.args.indexOf("--effort") + 1], "high");
+		assert.ok(!call.args.includes("-p"));
+		if (deny) assert.deepEqual(JSON.parse(call.args[call.args.indexOf("--settings") + 1]), { permissions: { deny } });
+		else assert.ok(!call.args.includes("--settings") && call.args.includes("accept-edits"));
+	}
+	await assert.rejects(run([], "CASE:fail"), { code: 1, stdout: "", stderr: /ERROR: provider failed/ });
+	await assert.rejects(run([], "CASE:empty"), { code: 1, stdout: "", stderr: /no result/ });
+	const calls = app.calls().length;
+	await assert.rejects(run([], "x".repeat(180001)), { code: 2, stderr: /over 180000 bytes/ });
+	await assert.rejects(run(["--events"], task), { code: 2, stderr: /does not support agy/ });
+	assert.equal(app.calls().length, calls);
 });
 
 test("launcher rejects nested calls and conflicting OpenCode overrides instead of weakening them", async (t) => {

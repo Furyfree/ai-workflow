@@ -21,6 +21,10 @@
 - Root: never use sudo yourself. Use `pkexec` with the command's absolute path;
   I approve it in a popup. Use it only for a command I asked for. In commands
   you give me to run, use `sudo`.
+- Never log in to another machine (ssh, scp, Ansible) unless I ask or the
+  approved plan names it. A yes to look is not a yes to change. Show the
+  command before a change, and name every machine you logged in to in your
+  reply.
 
 ## Work
 

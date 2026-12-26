@@ -47,9 +47,9 @@ Override the set with `VALIDATORS`; each entry is `provider[:model][@effort]`:
 Use low effort for a simple review and raise it for hard ones, within the
 shared rules; an explicit user choice wins.
 
-Entries: `grok`, `claude`, `codex`, `glm`, `opencode:<provider/model>`.
+Entries: `grok`, `claude`, `codex`, `agy`, `glm`, `opencode:<provider/model>`.
 Leave out the model you are running as, except in a council; a model reviewing
-itself is not a second opinion. Claude and Codex run on rate-limited
+itself is not a second opinion. Claude, Codex and Gemini run on rate-limited
 subscriptions; add them only when the user says so ("validate, with codex
 too").
 
@@ -102,10 +102,11 @@ Pick the contract:
      from memory), and reasoning. Default: a smaller Claude model at medium; a
      flagship at high when the user says "smart models".
 
-   Elsewhere, run `VALIDATORS="claude@high codex@high" "$dir/run.sh" <file>`,
-   which does the same checks itself, and say that Gemini is missing. Members
-   can't look things up or have workers there: do the research yourself first,
-   put it in the file, and say so.
+   Elsewhere, run
+   `VALIDATORS="claude@high codex@high agy:<flagship>@high" "$dir/run.sh" <file>`,
+   with Gemini's flagship id from `agy models`. It does the same checks itself.
+   Members can't look things up or have workers there: do the research yourself
+   first, put it in the file, and say so.
 3. Check each result as it arrives. A short "waiting for helpers" message is not
    a result: that member has not answered yet. When every reviewer you started
    is in, or reported unavailable, continue from step 4 above, and also check
