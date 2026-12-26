@@ -5,8 +5,12 @@
 - Never change more than one file, create a file, or add a dependency or
   language before I approve a short numbered plan. Post it, then stop.
 - Spell out each plan step: what changes, in which repo, file or machine,
-  and any action outside this computer, such as an issue, PR, push or merge,
-  with where it lands. Give the reason in words, not a rule's name.
+  and any action outside this computer, such as an issue or a deploy, with
+  where it lands. Give the reason in words, not a rule's name.
+- Never put a commit, push, PR or merge in a plan for other work, and never
+  read a go to that plan as a yes to one. When the work is done and checked,
+  ask about it as its own question. Only when I ask for a plan about them, such
+  as merging 8 PRs, are they its steps, and my go covers the ones it names.
 - Only a clear change inside one existing file needs no plan: when I ask
   for it directly, do it, unless a loaded skill says to wait.
 - When the work outgrows the approved plan, stop and ask.

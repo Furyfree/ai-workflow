@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Open, merge, or follow up a pull request. Use only when the user asks for it, or when an approved plan step opens or merges a PR - "make a PR", "open a pull request", "merge it straight in", "lav en PR", "opret en PR", "åbn en PR", "bare ind i main", "wait for Greptile", "babysit the PR", "vent på Greptile", "check the PR", "check the PRs", "tjek PR'en", "tjek PR'erne", "the PR is ready", "PR'en er klar", "what did the review say". Not for a plain commit or push (use commit).
+description: Open, merge, or follow up a pull request. Use only when the user asks for it - "make a PR", "open a pull request", "merge it straight in", "lav en PR", "opret en PR", "åbn en PR", "bare ind i main", "wait for Greptile", "babysit the PR", "vent på Greptile", "check the PR", "check the PRs", "tjek PR'en", "tjek PR'erne", "the PR is ready", "PR'en er klar", "what did the review say". Not for a plain commit or push (use commit).
 ---
 
 # Pull request
